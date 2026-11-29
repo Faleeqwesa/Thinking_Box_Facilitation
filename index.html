@@ -709,6 +709,19 @@ strong { color: var(--deep); }
   padding: 18px;
   transform: rotate(-1deg);
 }
+  .photo.tall {
+  display: flex;
+  gap: 12px;
+  min-height: 340px;
+}
+
+.photo.tall img {
+  position: static;
+  width: 50%;
+  height: 340px;
+  object-fit: cover;
+  border-radius: 12px;
+}
 
 .idea:nth-child(2) { background: var(--pink); transform: rotate(1deg); }
 .idea:nth-child(3) { background: var(--green); transform: rotate(-.5deg); }
@@ -857,8 +870,8 @@ strong { color: var(--deep); }
     </div>
     <div>
       <div class="photo tall">
-        <img src="images/Screenshot 2026-11-29 165029" alt="Workshop photo">
-        <img src="images/Screenshot 2026-11-29 165317" alt="Workshop photo">
+        <img src="images/Screenshot 2026-11-29 165029" alt="Workshop photo 1">
+        <img src="images/Screenshot 2026-11-29 165317" alt="Workshop photo 2 ">
       </div>
       <div class="caption">The project began with imagining what education could look like in the future.</div>
     </div>
