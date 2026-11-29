@@ -823,9 +823,9 @@ strong { color: var(--deep); }
   <h1>THE THINKING <span>BOX.</span></h1>
   <p>
     What if a simple little box could get students to think a little
-    differently? A physical classroom tool designed to encourage
+    differently? <p><i>A physical classroom tool designed to encourage
     independent thinking, different perspectives, and human connection
-    as AI becomes part of education.
+    as AI becomes part of education.</i></p>
   </p>
 </header>
 
@@ -883,18 +883,17 @@ strong { color: var(--deep); }
       <div class="label">✕ A FUTURE WE'RE CONCERNED ABOUT</div>
       <h3>AI does all the thinking.</h3>
       <p>
-        Students become more dependent on AI for answers and ideas,
-        with fewer opportunities to work through problems, communicate,
-        and develop their own thinking.
+      <p> A student’s day starts off by logging into school from home, as they have been doing since their neighborhood school closed its doors. The student doesn’t have to put much effort and do any thinking because their assignments are completed by AI, graded by AI, and checked by AI detection software that flags and surveils everything they hand in. Neither the student nor their teacher can say how much is actually being learned, and no one fully puts their trust in grades anymore. There is rarely any communication with the teacher or other classmates and they are lonelier and less officiant in communicating than their older siblings who went through a different schooling system. Many of their thoughts, ideas and opinions come straight from AI, and misinformation is hard to differentiate from fact. Down the street, a young neighbor has left school entirely to go into the workforce, because their family can’t afford the time or money for education.</p>
+<p>Across the country, students continue to see little value of a degree in this day and age. AI has taken so much of the workforce that formal education is seen as optional. The few who pursue it are mostly from wealthy families who can pay for it. Many programs have been cut due to lack of enrolment and there is no international students at the remaining universities. People who skip formal education never build the basic knowledge, creativity, or independent thinking that schooling once provided for human minds. </p> 
+
       </p>
     </div>
     <div class="future good">
       <div class="label">✳ OUR PREFERRED FUTURE</div>
       <h3>AI supports the learning.</h3>
       <p>
-        AI is used as a tool, while students continue to develop
-        independent thinking, explore different viewpoints, and build
-        connections with classmates and teachers.
+     <p>  A student goes to their public high school for the day. It is accessible to students with different needs and abilities, and bright, engaging, and resource-rich thanks to strong public funding. One resource used across this and other school systems is AI-enabled technology, which supports learning alongside face-to-face interaction with teachers and other students. The student turns in an assignment for their social studies class, clearly explaining where and how they used AI. Their teachers are equally transparent about their own use of AI in lessons and feedback. Down the street at the elementary school, younger students use AI more sparingly as they build foundational knowledge and the ability to think independently. These schools have a strong sense of community and offer a safe and enriching space to build social skills and friendships. Students in rural areas also have access to tools that connect them with teachers and peers, helping them build their own sense of community.</p>
+<p>A few hours away, this student’s older sister is attending a free public university. Strong funding protects a wide range of programs, and the university has empowered her to chart her own path by creating a major that fits her interests and hopes for her future. She feels positive about her trajectory and is learning a lot through a happy medium of human interaction and technology-supported work. Her best friend is an international student who always dreamed of studying in America. Thanks to supportive and well-run visa policies, he was able to study what he wanted in the place where he hopes his future will unfold. </p>
       </p>
     </div>
   </div>
@@ -913,14 +912,13 @@ strong { color: var(--deep); }
   <p>
     The Thinking Box is a physical classroom tool that uses perspective
     coins to help students expand their thinking. Instead of immediately
-    looking for an answer, students select a coin with a prompt that
+    saying an answer, students select a coin with a prompt that
     encourages them to consider an idea from another point of view.
   </p>
   <p>
     The goal is to make students slow down, question their first
     interpretation, and build on ideas through discussion with their
-    classmates. The box is meant to support learning, not replace
-    the student, teacher, or conversation happening in the classroom.
+    classmates.
   </p>
 
   <div class="photo tall">
@@ -950,24 +948,35 @@ strong { color: var(--deep); }
         <strong>POV</strong>
         <small>See another viewpoint</small>
       </button>
-      <button class="box-door" onclick="showBox('ACCESS','Think about how different backgrounds, experiences, and needs might change the way someone approaches the idea.')">
+      <button class="box-door" onclick="showBox('ACCESSIBILITY','Think about how different backgrounds, experiences, and needs might change the way someone approaches the idea.')">
         <span class="symbol">♡</span>
-        <strong>ACCESS</strong>
+        <strong>ACCESSIBILITY</strong>
         <small>Consider different experiences</small>
       </button>
     </div>
     <div id="box-message">Choose one of the sections above to explore a perspective!</div>
   </div>
 
-  <h3 style="margin-top:38px;">Meet the perspective coins</h3>
-  <p>These are examples of the types of prompts students could draw.</p>
-  <div class="coin-instruction">↻ CLICK EACH COIN TO FLIP IT OVER</div>
+  <h3 style="margin-top:38px;">A look at the perspective coins in action</h3>
+  <p>These are an examples of the types of promopts students could draw.</p>
+  <div class="example">
+    <h3>What could this look like in a classroom?</h3>
+    <p>
+      Imagine a class reading <em>The Great Gatsby</em>. The teacher
+      dicusses on the book as students use AI and other sources to answer. Then
+      the students draw a coin, uses its prompt to think about the discussion,
+      and speak on their idea with classmates. The coin can then be
+      flipped and passed to another student, who continues the discussion
+      using that same perspective.
+    </p>
+  </div>
+  <div class="coin-instruction">CLICK EACH COIN TO FLIP IT OVER</div>
 
   <div class="coin-grid">
     <div class="coin-card" onclick="this.classList.toggle('flipped')">
       <div class="coin-inner">
         <div class="coin-face coin-front">
-          <strong>WHY</strong><small>FLIP ME ✳</small>
+          <strong>WHY</strong><small>FLIP ME ↻</small>
         </div>
         <div class="coin-face coin-back">
           <small>THINK ABOUT IT</small>
@@ -978,57 +987,37 @@ strong { color: var(--deep); }
     <div class="coin-card" onclick="this.classList.toggle('flipped')">
       <div class="coin-inner">
         <div class="coin-face coin-front">
-          <strong>?</strong><small>FLIP ME ✳</small>
+          <strong>?</strong><small>FLIP ME ↻</small>
         </div>
         <div class="coin-face coin-back">
           <small>QUESTION IT</small>
-          <p>Is Gatsby in love with Daisy herself, or with his idealized version of her?</p>
+          <p>Is Gatsby in love with Daisy herself, or with the idea of who he wants her to be?</p>
         </div>
       </div>
     </div>
     <div class="coin-card" onclick="this.classList.toggle('flipped')">
       <div class="coin-inner">
         <div class="coin-face coin-front">
-          <strong>POV</strong><small>FLIP ME ✳</small>
+          <strong>POV</strong><small>FLIP ME ↻</small>
         </div>
         <div class="coin-face coin-back">
           <small>SEE IT DIFFERENTLY</small>
-          <p>How might Daisy interpret Gatsby's actions differently?</p>
+          <p>How might Daisy view Gatsby's actions differently than Gatsby Does?</p>
         </div>
       </div>
     </div>
     <div class="coin-card" onclick="this.classList.toggle('flipped')">
       <div class="coin-inner">
         <div class="coin-face coin-front">
-          <strong>ACCESS</strong><small>FLIP ME ✳</small>
+          <strong>ACCESSIBILITY</strong><small>FLIP ME ↻</small>
         </div>
         <div class="coin-face coin-back">
           <small>THINK BEYOND</small>
-          <p>How might different life experiences and opportunities influence an interpretation?</p>
+          <p>How might someone's different life experiences or opportunities influence how they interpret Gatsby's pursuit of Daisy?</p>
         </div>
       </div>
     </div>
   </div>
-
-  <div class="example">
-    <h3>What could this look like in a classroom?</h3>
-    <p>
-      Imagine a class reading <em>The Great Gatsby</em>. The teacher
-      asks, "Why does Gatsby go to such great lengths to be with Daisy?"
-      A student draws a coin, uses its prompt to think about the question,
-      and discusses their idea with classmates. The coin can then be
-      flipped and passed to another student, who continues the discussion
-      using that same perspective.
-    </p>
-  </div>
-
-  <div class="steps">
-    <div class="step"><b>01 / START</b><h3>Ask a question</h3><p>The teacher introduces a discussion prompt.</p></div>
-    <div class="step"><b>02 / PICK</b><h3>Draw a coin</h3><p>A student selects a perspective from the box.</p></div>
-    <div class="step"><b>03 / THINK</b><h3>Discuss it</h3><p>Students explore the prompt and build on ideas.</p></div>
-    <div class="step"><b>04 / PASS</b><h3>Keep it going</h3><p>The coin moves to another student to continue the conversation.</p></div>
-  </div>
-</section>
 
 <section class="section">
   <div class="section-top">
@@ -1044,12 +1033,10 @@ strong { color: var(--deep); }
       in an educational setting.
     </p>
     <p>
-      Our process has included developing the future scenario, creating
-      the physical intervention, planning a co-design workshop, and
-      preparing to gather feedback that can help us continue improving
-      the idea.
+      Our process has included developing the future scenarios, creating
+      the physical intervention, planning a facilitation workshop, and gathering feedback that can help us to continue improving the idea.
     </p>
-    <span class="edit">EDIT: ADD YOUR SPECIFIC INDIVIDUAL CONTRIBUTIONS HERE</span>
+    <span class="edit">I used Fusion 360 to develop the "Thinking Box" prototype and using 3D printing to print the box and coins.</span>
   </div>
 </section>
 
@@ -1060,7 +1047,7 @@ strong { color: var(--deep); }
   </div>
   <h2>Getting other people involved.</h2>
   <p>
-    We planned a co-design workshop to get input from participants and
+    We did a facilitation workshop to get input from participants and
     explore how AI could be available in education while still supporting
     students' social skills, cognitive development, and human connection.
   </p>
@@ -1075,69 +1062,9 @@ strong { color: var(--deep); }
   <div class="photo">
     ADD WORKSHOP SETUP / MATERIALS PHOTO
   </div>
-
-  <h3 style="margin-top:35px;">Our practice round</h3>
-  <p>
-    Before facilitating the actual co-design workshop, we completed a
-    practice round to go through the activities and see what parts of
-    the process needed to be clearer or adjusted.
-  </p>
-
-  <div class="workshop-list">
-    <div class="activity">
-      <button class="activity-head" onclick="toggleActivity(this)">
-        <strong>01. Making the instructions clearer</strong><span>+ OPEN</span>
-      </button>
-      <div class="activity-body">
-        <p>
-          We wanted to make the Thinking Box easier to understand, so
-          we planned step-by-step slides explaining how it works in
-          a classroom and how participants would use it during the workshop.
-        </p>
-      </div>
-    </div>
-    <div class="activity">
-      <button class="activity-head" onclick="toggleActivity(this)">
-        <strong>02. Adding more space to sketch</strong><span>+ OPEN</span>
-      </button>
-      <div class="activity-body">
-        <p>
-          Sticky notes were not enough for developing and communicating
-          ideas, so we planned to include larger sheets of paper for
-          participants to sketch their concepts.
-        </p>
-      </div>
-    </div>
-    <div class="activity">
-      <button class="activity-head" onclick="toggleActivity(this)">
-        <strong>03. Changing the reflection activity</strong><span>+ OPEN</span>
-      </button>
-      <div class="activity-body">
-        <p>
-          We decided to separate the reflection activity from the
-          Thinking Box. A four-section matrix would be used to reflect
-          on the impact of the coin instead. This keeps the box focused
-          on selecting perspective coins.
-        </p>
-      </div>
-    </div>
-    <div class="activity">
-      <button class="activity-head" onclick="toggleActivity(this)">
-        <strong>04. Improving the overall flow</strong><span>+ OPEN</span>
-      </button>
-      <div class="activity-body">
-        <p>
-          We planned to make the introduction and closing more structured,
-          so participants understand the purpose of the workshop, what
-          they will be doing, and how their ideas will help us continue
-          developing the intervention.
-        </p>
-      </div>
-    </div>
-  </div>
-
-  <h3 style="margin-top:38px;">The updated 40-minute plan</h3>
-  <p>Click through the activities above to see how the workshop developed.</p>
+ 
+  <h3 style="margin-top:38px;">The 40-minute Facilitation</h3>
+  <p>Walk through the activities below to see how the workshop was ran.</p>
 
   <table class="agenda">
     <thead>
@@ -1150,11 +1077,14 @@ strong { color: var(--deep); }
       <tr><td>Brainstorming</td><td>7 min</td><td>Groups of 2–3 brainstorm ways AI can be available while supporting social skills, cognitive development, and human connection.</td><td>Dhanvi</td></tr>
       <tr><td>Draw a coin</td><td>8 min</td><td>Each group selects a coin and uses its perspective prompt to challenge or expand the initial idea.</td><td>Dhanvi</td></tr>
       <tr><td>Sketch</td><td>5 min</td><td>Groups sketch their updated idea on a large sheet of paper.</td><td>Fatima</td></tr>
-      <tr><td>Share and close</td><td>5 min</td><td>Share the original idea, coin perspective, and final sketch. Place the coin in a four-section matrix and take a blank coin to pass a takeaway forward.</td><td>Fatima</td></tr>
+      <tr><td>Share and close</td><td>3 min</td><td>Share the original idea, coin perspective, and final sketch. Place the coin in a four-section matrix.</td><td>Fatima</td></tr>
+    </tbody>
+    <tr><td>Final Wrap and Takeway</td><td>2 min</td><td>Closing statements and have participates take a blank coin to pass a takeaway forward.</td><td>Laura</td></tr>
     </tbody>
   </table>
 
   <div class="materials">
+    <p><h4>Materials needed for the workshop:</h4></p>
     <span class="material">Thinking Box + coins</span>
     <span class="material">Blank coins</span>
     <span class="material">Slides</span>
@@ -1167,7 +1097,7 @@ strong { color: var(--deep); }
 <section class="section" id="iteration">
   <div class="section-top">
     <div class="section-num">06</div>
-    <div class="kicker">My individual iteration</div>
+    <div class="kicker">Post workshop iteration</div>
   </div>
 
   <div class="iteration">
@@ -1234,9 +1164,9 @@ strong { color: var(--deep); }
     <div class="section-num">07</div>
     <div class="kicker">What comes next</div>
   </div>
-  <h2>Learning from the actual workshop.</h2>
+  <h2>Learning from the workshop.</h2>
   <p>
-    The actual co-design workshop will help us understand how participants
+    The workshop will help us understand how participants
     respond to the Thinking Box, what ideas they develop, and how using
     a perspective coin changes or expands their initial thinking.
   </p>
