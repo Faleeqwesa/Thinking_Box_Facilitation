@@ -1,1598 +1,553 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Thinking Box — A Design Story</title>
-
+<meta name="description" content="The Thinking Box — a physical classroom tool designed to support student thinking, perspective-taking, and human connection alongside AI.">
+<title>The Thinking Box — Design Case Study</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 
-:root {
-  --purple: #7138a8;
-  --deep: #35134f;
-  --lavender: #cbb1ed;
-  --light-purple: #eee4fa;
-  --red: #ed4b4b;
-  --pink: #ffaaa7;
-  --yellow: #ffdb57;
-  --cream: #fff9e9;
-  --paper: #fffdf6;
-  --ink: #30243a;
-  --muted: #766c7e;
-  --line: #e8ddeb;
-  --green: #b8d8ae;
-  --blue: #b9d9ed;
-}
-
-* { box-sizing: border-box; }
-
-html { scroll-behavior: smooth; }
-
-body {
-  margin: 0;
-  background: var(--cream);
-  color: var(--ink);
-  font-family: 'DM Sans', sans-serif;
-  background-image: radial-gradient(#d9c9e3 0.8px, transparent 0.8px);
-  background-size: 18px 18px;
-}
-
-button { font: inherit; }
-
-a { color: inherit; }
-
-.nav {
-  position: sticky;
-  top: 0;
-  z-index: 20;
-  background: var(--deep);
-  color: white;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 13px 5%;
-  box-shadow: 0 4px 0 rgba(53,19,79,.12);
-}
-
-.brand {
-  font-family: 'Space Grotesk', sans-serif;
-  font-weight: 700;
-  letter-spacing: -.5px;
-}
-
-.brand span { color: var(--yellow); }
-
-.nav-links {
-  display: flex;
-  gap: 20px;
-  flex-wrap: wrap;
-}
-
-.nav-links a {
-  text-decoration: none;
-  font-size: 11px;
-  color: #eee2f7;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-}
-
-.nav-links a:hover { color: var(--yellow); }
-
-.progress {
-  height: 5px;
-  background: var(--lavender);
-}
-
-.progress-fill {
-  height: 5px;
-  width: 0;
-  background: var(--yellow);
-  transition: width .2s;
-}
-
-
-/* Workshop evidence and portfolio additions */
-
-.evidence-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
-  margin: 24px 0;
-}
-
-.evidence-card {
-  min-width: 0;
-}
-
-.evidence-card img {
-  display: block;
-  width: 100%;
-  height: 220px;
-  object-fit: cover;
-  border-radius: 12px;
-}
-
-.evidence-card figcaption {
-  margin-top: 9px;
-  font-size: 0.85rem;
-  line-height: 1.5;
-}
-
-.evidence-label {
-  margin: 28px 0 10px;
-  font-size: 0.8rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.finding-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-  margin: 24px 0;
-}
-
-.finding-card {
-  padding: 20px;
-  border: 1px solid currentColor;
-  border-radius: 12px;
-}
-
-.finding-card h3 {
-  margin-top: 0;
-}
-
-@media (max-width: 700px) {
-  .evidence-grid,
-  .finding-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .evidence-card img {
-    height: auto;
-    max-height: 320px;
-  }
-}
-
-.wrap {
-  max-width: 1120px;
-  margin: auto;
-  padding: 30px 25px 80px;
-}
-
-.hero {
-  background: var(--purple);
-  color: white;
-  border-radius: 28px;
-  padding: 65px 7%;
-  position: relative;
-  overflow: hidden;
-  margin: 25px 0 35px;
-  border: 3px solid var(--deep);
-  box-shadow: 8px 9px 0 var(--deep);
-}
-
-.hero:before {
-  content: "✳";
-  position: absolute;
-  right: 6%;
-  top: 4%;
-  font-size: 145px;
-  color: var(--yellow);
-  transform: rotate(12deg);
-  opacity: .9;
-}
-
-.hero:after {
-  content: "THINK OUTSIDE THE BOX!";
-  position: absolute;
-  right: 5%;
-  bottom: 13%;
-  background: var(--yellow);
-  color: var(--deep);
-  padding: 10px 16px;
-  font-family: 'DM Mono', monospace;
-  font-size: 10px;
-  transform: rotate(-5deg);
-  border: 2px solid var(--deep);
-}
-
-.eyebrow {
-  font-family: 'DM Mono', monospace;
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  color: var(--yellow);
-  margin-bottom: 18px;
-}
-
-.hero h1 {
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: clamp(55px, 9vw, 105px);
-  line-height: .88;
-  letter-spacing: -6px;
-  margin: 0 0 24px;
-  max-width: 700px;
-}
-
-.hero h1 span {
-  color: var(--yellow);
-  display: block;
-}
-
-.hero p {
-  max-width: 580px;
-  font-size: 17px;
-  line-height: 1.6;
-  color: #f2e9fa;
-}
-
-.hero-meta {
-  margin-top: 35px;
-  display: flex;
-  gap: 9px;
-  flex-wrap: wrap;
-}
-
-.pill {
-  border: 1px solid rgba(255,255,255,.5);
-  border-radius: 30px;
-  padding: 8px 13px;
-  font-size: 10px;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-}
-
-.sticker {
-  display: inline-block;
-  padding: 9px 14px;
-  background: var(--yellow);
-  color: var(--deep);
-  font-family: 'DM Mono', monospace;
-  font-size: 10px;
-  font-weight: 500;
-  transform: rotate(-3deg);
-  border: 2px solid var(--deep);
-  box-shadow: 3px 3px 0 var(--deep);
-}
-
-.section {
-  margin: 75px 0;
-  scroll-margin-top: 85px;
-}
-
-.section-top {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 13px;
-}
-
-.section-num {
-  width: 38px;
-  height: 38px;
-  display: grid;
-  place-items: center;
-  background: var(--yellow);
-  border: 2px solid var(--deep);
-  border-radius: 50%;
-  font-family: 'DM Mono', monospace;
-  font-size: 12px;
-  transform: rotate(-8deg);
-  flex-shrink: 0;
-}
-
-.kicker {
-  font-family: 'DM Mono', monospace;
-  font-size: 10px;
-  color: var(--purple);
-  text-transform: uppercase;
-  letter-spacing: 1.8px;
-}
-
-h2 {
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: clamp(32px, 5vw, 49px);
-  letter-spacing: -2px;
-  line-height: 1.05;
-  margin: 0 0 18px;
-}
-
-h3 {
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 19px;
-  margin: 0 0 10px;
-}
-
-p {
-  color: #5e5364;
-  font-size: 14px;
-  line-height: 1.75;
-  margin: 0 0 14px;
-}
-
-strong { color: var(--deep); }
-
-.intro-grid {
-  display: grid;
-  grid-template-columns: 1.1fr .9fr;
-  gap: 30px;
-  align-items: center;
-}
-
-.question-card {
-  background: var(--yellow);
-  border: 2px solid var(--deep);
-  border-radius: 20px;
-  padding: 27px;
-  box-shadow: 6px 6px 0 var(--deep);
-  transform: rotate(-1deg);
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 23px;
-  line-height: 1.3;
-}
-
-.photo {
-  background: #e7d8f0;
-  border: 2px dashed var(--purple);
-  border-radius: 18px;
-  min-height: 250px;
-  padding: 25px;
-  display: grid;
-  place-items: center;
-  text-align: center;
-  color: var(--purple);
-  font-family: 'DM Mono', monospace;
-  font-size: 11px;
-  text-transform: uppercase;
-  position: relative;
-  overflow: hidden;
-}
-
-.photo img {
-  width: 100%;
-  height: 100%;
-  object-fit: fill;
-  display: block;
-}
-
-.photo.tall { min-height: 340px; }
-.photo.small { min-height: 180px; }
-
-.caption {
-  font-size: 10px;
-  color: var(--muted);
-  margin-top: 8px;
-  font-style: italic;
-}
-
-.future-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 18px;
-  margin-top: 25px;
-}
-
-.future {
-  border: 2px solid var(--deep);
-  border-radius: 18px;
-  padding: 25px;
-  min-height: 190px;
-  position: relative;
-}
-
-.future.bad { background: var(--pink); transform: rotate(-1deg); }
-.future.good { background: var(--green); transform: rotate(1deg); }
-
-.future .label {
-  font-family: 'DM Mono', monospace;
-  font-size: 10px;
-  letter-spacing: 1px;
-  margin-bottom: 20px;
-}
-
-.future h3 { font-size: 23px; }
-
-.box-demo {
-  background: var(--light-purple);
-  border: 2px solid var(--deep);
-  border-radius: 25px;
-  padding: 30px;
-  box-shadow: 7px 7px 0 var(--deep);
-}
-
-.box-title {
-  text-align: center;
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 27px;
-  margin-bottom: 5px;
-}
-
-.box-sub {
-  text-align: center;
-  font-family: 'DM Mono', monospace;
-  font-size: 10px;
-  color: var(--muted);
-  margin-bottom: 24px;
-}
-
-.box-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 13px;
-}
-
-.box-door {
-  border: 2px solid var(--deep);
-  border-radius: 15px;
-  min-height: 130px;
-  cursor: pointer;
-  padding: 20px;
-  text-align: center;
-  transition: transform .2s, box-shadow .2s;
-}
-
-.box-door:hover {
-  transform: translateY(-5px) rotate(-1deg);
-  box-shadow: 4px 5px 0 var(--deep);
-}
-
-.box-door:nth-child(1) { background: var(--yellow); }
-.box-door:nth-child(2) { background: var(--pink); }
-.box-door:nth-child(3) { background: var(--blue); }
-.box-door:nth-child(4) { background: var(--green); }
-
-.box-door .symbol {
-  font-size: 29px;
-  display: block;
-  margin-bottom: 7px;
-}
-
-.box-door strong {
-  display: block;
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 18px;
-}
-
-.box-door small {
-  display: block;
-  font-size: 10px;
-  color: #584d60;
-  margin-top: 5px;
-}
-
-#box-message {
-  margin-top: 18px;
-  min-height: 55px;
-  text-align: center;
-  padding: 14px;
-  background: white;
-  border-radius: 12px;
-  border: 1px dashed var(--purple);
-  font-size: 13px;
-  color: var(--deep);
-}
-
-.coin-instruction {
-  text-align: center;
-  font-family: 'DM Mono', monospace;
-  font-size: 10px;
-  color: var(--muted);
-  margin: 25px 0 15px;
-}
-
-.coin-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 18px;
-}
-
-.coin-card {
-  perspective: 900px;
-  height: 190px;
-  cursor: pointer;
-}
-
-.coin-inner {
-  width: 100%;
-  height: 100%;
-  position: relative;
-  transition: transform .6s;
-  transform-style: preserve-3d;
-}
-
-.coin-card.flipped .coin-inner { transform: rotateY(180deg); }
-
-.coin-face {
-  position: absolute;
-  inset: 0;
-  backface-visibility: hidden;
-  border-radius: 50%;
-  border: 3px solid var(--deep);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 18px;
-  box-shadow: 4px 5px 0 var(--deep);
-}
-
-.coin-front {
-  background: var(--yellow);
-}
-
-.coin-card:nth-child(2) .coin-front { background: var(--pink); }
-.coin-card:nth-child(3) .coin-front { background: var(--blue); }
-.coin-card:nth-child(4) .coin-front { background: var(--green); }
-
-.coin-front strong {
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 28px;
-}
-
-.coin-front small {
-  font-family: 'DM Mono', monospace;
-  font-size: 9px;
-  margin-top: 9px;
-}
-
-.coin-back {
-  background: var(--purple);
-  color: white;
-  transform: rotateY(180deg);
-}
-
-.coin-back p {
-  color: white;
-  font-size: 12px;
-  line-height: 1.5;
-}
-
-.coin-back small {
-  color: var(--yellow);
-  font-family: 'DM Mono', monospace;
-  font-size: 9px;
-}
-
-.example {
-  background: var(--yellow);
-  border: 2px solid var(--deep);
-  padding: 27px;
-  border-radius: 18px;
-  margin-top: 30px;
-  position: relative;
-}
-
-.example:after {
-  content: "CLASSROOM EXAMPLE";
-  position: absolute;
-  right: 18px;
-  top: -13px;
-  background: var(--red);
-  color: white;
-  padding: 7px 12px;
-  font-family: 'DM Mono', monospace;
-  font-size: 9px;
-  transform: rotate(3deg);
-}
-
-.steps {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
-  margin-top: 20px;
-}
-
-.step {
-  background: white;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  padding: 17px;
-}
-
-.step b {
-  display: block;
-  font-family: 'DM Mono', monospace;
-  font-size: 11px;
-  color: var(--red);
-  margin-bottom: 10px;
-}
-
-.step h3 { font-size: 15px; }
-.step p { font-size: 12px; }
-
-.role-card {
-  background: var(--deep);
-  color: white;
-  border-radius: 20px;
-  padding: 27px;
-}
-
-.role-card p { color: #e7d9f1; }
-
-.edit {
-  display: inline-block;
-  color: #8d5b00;
-  background: #fff0b5;
-  padding: 5px 8px;
-  border-radius: 5px;
-  font-family: 'DM Mono', monospace;
-  font-size: 10px;
-  margin-top: 5px;
-}
-
-.workshop-list {
-  display: grid;
-  gap: 10px;
-  margin-top: 22px;
-}
-
-.activity {
-  border: 2px solid var(--deep);
-  border-radius: 14px;
-  background: white;
-  overflow: hidden;
-}
-
-.activity-head {
-  width: 100%;
-  border: 0;
-  background: white;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  text-align: left;
-  padding: 17px 20px;
-  cursor: pointer;
-}
-
-.activity-head:hover { background: var(--light-purple); }
-
-.activity-head strong {
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 16px;
-}
-
-.activity-head span {
-  color: var(--red);
-  font-family: 'DM Mono', monospace;
-  font-size: 11px;
-}
-
-.activity-body {
-  display: none;
-  padding: 0 20px 18px;
-}
-
-.activity.open .activity-body { display: block; }
-
-.activity.open .activity-head { background: var(--light-purple); }
-
-.agenda {
-  width: 100%;
-  border-collapse: collapse;
-  margin-top: 25px;
-  background: white;
-  border: 2px solid var(--deep);
-  border-radius: 14px;
-  overflow: hidden;
-}
-
-.agenda th {
-  background: var(--purple);
-  color: white;
-  text-align: left;
-  font-family: 'DM Mono', monospace;
-  font-size: 10px;
-  text-transform: uppercase;
-  padding: 13px;
-}
-
-.agenda td {
-  border-bottom: 1px solid var(--line);
-  padding: 13px;
-  font-size: 12px;
-  color: #5e5364;
-  vertical-align: top;
-}
-
-.agenda td:first-child {
-  color: var(--deep);
-  font-weight: 700;
-}
-
-.agenda tr:last-child td { border-bottom: 0; }
-
-.materials {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-  margin-top: 18px;
-}
-
-.material {
-  background: var(--yellow);
-  border: 1px solid var(--deep);
-  padding: 9px 12px;
-  border-radius: 20px;
-  font-size: 11px;
-  transform: rotate(-1deg);
-}
-
-.iteration {
-  background: var(--purple);
-  color: white;
-  border-radius: 25px;
-  padding: 35px;
-  border: 3px solid var(--deep);
-  box-shadow: 7px 7px 0 var(--deep);
-}
-
-.iteration h2 { color: white; }
-.iteration p { color: #f1e6fa; }
-.iteration .kicker { color: var(--yellow); }
-
-.iteration-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 15px;
-  margin-top: 25px;
-}
-
-.iteration-card {
-  background: var(--paper);
-  color: var(--ink);
-  padding: 23px;
-  border-radius: 16px;
-  min-height: 190px;
-}
-
-.iteration-card p { color: var(--muted); }
-
-.iteration-card .photo {
-  min-height: 140px;
-  margin-top: 15px;
-}
-
-.iteration-ideas {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-  margin-top: 20px;
-}
-
-.idea {
-  background: var(--yellow);
-  color: var(--deep);
-  border: 2px solid var(--deep);
-  border-radius: 14px;
-  padding: 18px;
-  transform: rotate(-1deg);
-}
-  .photo.tall {
-  display: flex;
-  gap: 12px;
-  min-height: 340px;
-}
-
-.photo.tall img {
-  position: static;
-  width: 50%;
-  height: 340px;
-  object-fit: cover;
-  border-radius: 12px;
-}
-
-.idea:nth-child(2) { background: var(--pink); transform: rotate(1deg); }
-.idea:nth-child(3) { background: var(--green); transform: rotate(-.5deg); }
-
-.idea p { font-size: 12px; color: var(--deep); }
-
-.placeholder {
-  border: 2px dashed #b58b40;
-  background: #fff7d8;
-  padding: 20px;
-  border-radius: 13px;
-  margin-top: 15px;
-}
-
-.placeholder p {
-  color: #80672f;
-  font-family: 'DM Mono', monospace;
-  font-size: 11px;
-  margin: 0;
-}
-
-.learning-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 14px;
-  margin-top: 20px;
-}
-
-.learning {
-  background: white;
-  border: 2px solid var(--deep);
-  border-radius: 15px;
-  padding: 20px;
-}
-
-.learning:nth-child(2) { background: var(--pink); }
-.learning:nth-child(3) { background: var(--blue); }
-.learning:nth-child(4) { background: var(--yellow); }
-
-.learning p { font-size: 12px; }
-
-.final-note {
-  background: var(--red);
-  color: white;
-  padding: 35px;
-  border-radius: 22px;
-  border: 3px solid var(--deep);
-  box-shadow: 7px 7px 0 var(--deep);
-}
-
-.final-note h2 { color: white; }
-.final-note p { color: white; }
-
-.footer {
-  text-align: center;
-  margin-top: 80px;
-  padding: 25px;
-  color: var(--muted);
-  font-family: 'DM Mono', monospace;
-  font-size: 10px;
-  letter-spacing: 1px;
-}
-
-.footer .heart {
-  color: var(--red);
-  font-size: 18px;
-}
-
-@media(max-width: 750px) {
-  .nav { align-items: flex-start; gap: 12px; flex-direction: column; }
-  .nav-links { gap: 10px; }
-  .intro-grid, .future-grid, .iteration-grid { grid-template-columns: 1fr; }
-  .coin-grid { grid-template-columns: repeat(2, 1fr); }
-  .steps { grid-template-columns: 1fr 1fr; }
-  .iteration-ideas { grid-template-columns: 1fr; }
-  .hero h1 { letter-spacing: -3px; }
-  .hero:before { font-size: 90px; right: 0; }
-  .hero:after { display: none; }
-  .agenda { display: block; overflow-x: auto; white-space: normal; }
-}
-
-@media print {
-  body { background: white; }
-  .nav, .progress { display: none; }
-  .wrap { padding: 10px; }
-  .hero, .iteration, .final-note { print-color-adjust: exact; }
+:root{
+  --purple:#7138a8;--deep:#35134f;--lavender:#cbb1ed;--pale:#eee4fa;
+  --red:#ed4b4b;--pink:#ffaaa7;--yellow:#ffdb57;--cream:#fff9e9;
+  --paper:#fffdf6;--ink:#30243a;--muted:#766c7e;--line:#e8ddeb;
+  --green:#b8d8ae;--blue:#b9d9ed;--white:#fff;
+  --shadow:6px 7px 0 var(--deep);--radius:22px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{
+  margin:0;color:var(--ink);font-family:'DM Sans',sans-serif;
+  background-color:var(--cream);
+  background-image:radial-gradient(#d9c9e3 .75px,transparent .75px);
+  background-size:18px 18px;
+}
+button,a{font:inherit}
+a{color:inherit}
+button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:4px}
+.nav{
+  position:sticky;top:0;z-index:50;background:var(--deep);color:white;
+  display:flex;align-items:center;justify-content:space-between;gap:20px;
+  padding:14px max(5vw,22px);box-shadow:0 4px 0 rgba(53,19,79,.12)
+}
+.brand{font:700 17px 'Space Grotesk',sans-serif;white-space:nowrap;letter-spacing:-.5px}
+.brand span{color:var(--yellow)}
+.nav-links{display:flex;gap:20px;flex-wrap:wrap}
+.nav-links a{
+  text-decoration:none;font:500 10px 'DM Mono',monospace;letter-spacing:1px;
+  text-transform:uppercase;color:#eee2f7;transition:color .2s
+}
+.nav-links a:hover{color:var(--yellow)}
+.progress{height:4px;background:var(--lavender);position:sticky;top:52px;z-index:49}
+.progress-fill{height:100%;width:0;background:var(--yellow);transition:width .15s}
+.wrap{max-width:1120px;margin:auto;padding:30px 25px 80px}
+.hero{
+  background:var(--purple);color:white;border:3px solid var(--deep);border-radius:30px;
+  padding:clamp(42px,7vw,78px) 7%;position:relative;overflow:hidden;
+  margin:22px 0 55px;box-shadow:9px 10px 0 var(--deep)
+}
+.hero:before{content:"✳";position:absolute;right:7%;top:0;font-size:clamp(100px,15vw,170px);color:var(--yellow);opacity:.95;transform:rotate(12deg)}
+.hero:after{
+  content:"THINK OUTSIDE THE BOX";position:absolute;right:6%;bottom:13%;
+  background:var(--yellow);color:var(--deep);padding:10px 14px;
+  font:500 9px 'DM Mono',monospace;letter-spacing:1px;border:2px solid var(--deep);
+  transform:rotate(-5deg)
+}
+.eyebrow,.kicker,.micro{
+  font:500 10px 'DM Mono',monospace;text-transform:uppercase;letter-spacing:1.7px
+}
+.eyebrow{color:var(--yellow);margin-bottom:18px;position:relative;z-index:1}
+.hero h1{
+  font:700 clamp(55px,9vw,104px)/.88 'Space Grotesk',sans-serif;
+  letter-spacing:-6px;margin:0 0 24px;max-width:760px;position:relative;z-index:1
+}
+.hero h1 span{display:block;color:var(--yellow)}
+.hero-copy{max-width:590px;color:#f2e9fa;font-size:16px;line-height:1.7;position:relative;z-index:1}
+.hero-meta{display:flex;gap:9px;flex-wrap:wrap;margin-top:30px;position:relative;z-index:1}
+.pill{border:1px solid rgba(255,255,255,.5);border-radius:30px;padding:8px 12px;font:10px 'DM Mono',monospace;letter-spacing:.7px;text-transform:uppercase}
+.section{margin:76px 0;scroll-margin-top:90px}
+.section-top{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.section-num{
+  width:38px;height:38px;display:grid;place-items:center;background:var(--yellow);
+  border:2px solid var(--deep);border-radius:50%;font:12px 'DM Mono',monospace;
+  transform:rotate(-8deg);flex-shrink:0
+}
+.kicker{color:var(--purple)}
+h2{font:700 clamp(32px,5vw,49px)/1.05 'Space Grotesk',sans-serif;letter-spacing:-2px;margin:0 0 17px}
+h3{font:700 19px 'Space Grotesk',sans-serif;margin:0 0 10px}
+p{font-size:14px;line-height:1.75;color:#5e5364;margin:0 0 14px}
+strong{color:var(--deep)}
+.lead{font-size:16px;max-width:760px}
+.intro-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center}
+.question-card{
+  background:var(--yellow);border:2px solid var(--deep);border-radius:20px;
+  padding:25px;box-shadow:5px 6px 0 var(--deep);transform:rotate(-1deg);
+  font:600 clamp(18px,2.2vw,23px)/1.35 'Space Grotesk',sans-serif;margin-top:22px
+}
+.media-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.media-frame{
+  background:#e7d8f0;border:2px dashed var(--purple);border-radius:17px;
+  min-height:220px;overflow:hidden;display:grid;place-items:center;text-align:center;
+  color:var(--purple);font:10px 'DM Mono',monospace;padding:12px
+}
+.media-frame img{display:block;width:100%;height:100%;min-height:220px;object-fit:cover}
+.media-frame.wide{min-height:270px}
+.media-frame.wide img{min-height:270px}
+.caption{font-size:11px;color:var(--muted);font-style:italic;margin-top:9px}
+.future-grid{display:grid;grid-template-columns:1fr 1fr;gap:17px;margin-top:24px}
+.future{
+  border:2px solid var(--deep);border-radius:20px;padding:24px;min-height:230px;
+  position:relative;overflow:hidden
+}
+.future.bad{background:var(--pink);transform:rotate(-.5deg)}
+.future.good{background:var(--green);transform:rotate(.5deg)}
+.future .label{font:10px 'DM Mono',monospace;letter-spacing:1px;margin-bottom:14px}
+.future h3{font-size:23px}
+.future p{font-size:13px;color:#4f4655}
+.future-more{display:none;border-top:1px solid rgba(53,19,79,.25);margin-top:14px;padding-top:14px}
+.future.expanded .future-more{display:block}
+.text-toggle{
+  border:0;background:transparent;color:var(--deep);padding:5px 0;
+  font:500 10px 'DM Mono',monospace;text-transform:uppercase;letter-spacing:1px;cursor:pointer
+}
+.takeaway{
+  background:var(--paper);border:1px solid var(--line);border-left:5px solid var(--purple);
+  border-radius:14px;padding:19px 22px;margin-top:18px
+}
+.takeaway p{margin:0}
+.box-demo{
+  background:var(--pale);border:2px solid var(--deep);border-radius:25px;
+  padding:clamp(20px,4vw,32px);box-shadow:var(--shadow);margin-top:28px
+}
+.box-title{text-align:center;font:700 27px 'Space Grotesk',sans-serif;margin-bottom:5px}
+.box-sub{text-align:center;font:10px 'DM Mono',monospace;color:var(--muted);margin-bottom:22px;letter-spacing:1px}
+.box-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.box-door{
+  border:2px solid var(--deep);border-radius:16px;min-height:125px;cursor:pointer;
+  padding:18px;text-align:center;transition:transform .2s,box-shadow .2s
+}
+.box-door:hover{transform:translateY(-4px) rotate(-1deg);box-shadow:4px 5px 0 var(--deep)}
+.box-door:nth-child(1){background:var(--yellow)}.box-door:nth-child(2){background:var(--pink)}
+.box-door:nth-child(3){background:var(--blue)}.box-door:nth-child(4){background:var(--green)}
+.box-door .symbol{font-size:27px;display:block;margin-bottom:6px}
+.box-door strong{display:block;font:700 18px 'Space Grotesk',sans-serif}
+.box-door small{display:block;font-size:10px;color:#584d60;margin-top:5px}
+#box-message{
+  margin-top:16px;min-height:58px;text-align:center;padding:15px;background:white;
+  border-radius:12px;border:1px dashed var(--purple);font-size:13px;color:var(--deep)
+}
+.coin-instruction{text-align:center;font:10px 'DM Mono',monospace;color:var(--muted);margin:27px 0 16px}
+.coin-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}
+.coin-card{perspective:900px;height:205px;cursor:pointer}
+.coin-card button{width:100%;height:100%;padding:0;border:0;background:transparent;cursor:pointer}
+.coin-inner{width:100%;height:100%;position:relative;transition:transform .65s;transform-style:preserve-3d}
+.coin-card.flipped .coin-inner{transform:rotateY(180deg)}
+.coin-face{
+  position:absolute;inset:0;backface-visibility:hidden;border-radius:50%;
+  border:3px solid var(--deep);display:flex;flex-direction:column;align-items:center;
+  justify-content:center;text-align:center;padding:19px;box-shadow:4px 5px 0 var(--deep)
+}
+.coin-front{background:var(--yellow)}
+.coin-card:nth-child(2) .coin-front{background:var(--pink)}
+.coin-card:nth-child(3) .coin-front{background:var(--blue)}
+.coin-card:nth-child(4) .coin-front{background:var(--green)}
+.coin-front strong{font:700 clamp(19px,2.2vw,27px) 'Space Grotesk',sans-serif}
+.coin-front small,.coin-back small{font:9px 'DM Mono',monospace;margin-top:9px}
+.coin-back{background:var(--purple);color:white;transform:rotateY(180deg)}
+.coin-back p{color:white;font-size:11px;line-height:1.45;margin:8px 0 0}
+.coin-back small{color:var(--yellow);margin:0}
+.example{
+  background:var(--yellow);border:2px solid var(--deep);padding:25px;border-radius:19px;
+  margin-top:30px;position:relative
+}
+.example:after{
+  content:"CLASSROOM EXAMPLE";position:absolute;right:16px;top:-12px;
+  background:var(--red);color:white;padding:6px 10px;font:9px 'DM Mono',monospace;
+  transform:rotate(2deg)
+}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin-top:18px}
+.step{background:white;border:1px solid var(--line);border-radius:13px;padding:15px}
+.step b{display:block;font:11px 'DM Mono',monospace;color:var(--red);margin-bottom:8px}
+.step h3{font-size:14px}.step p{font-size:11px;margin:0}
+.team-role-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:16px}
+.team-role{background:var(--paper);border:1.5px solid var(--deep);border-radius:16px;padding:18px}
+.team-role .micro{color:var(--purple);margin-bottom:8px}
+.team-role h3{font-size:16px}
+.team-role p{font-size:12px;margin:0}
+.iteration-steps .step{min-height:180px}
+.iteration-steps .step h3{color:var(--deep)}
+.iteration-steps .step p{color:#5e5364}
+.role-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:22px}
+.role-card{background:var(--deep);color:white;border-radius:18px;padding:22px;min-height:190px}
+.role-card:nth-child(2){background:var(--purple)}.role-card:nth-child(3){background:#59416c}
+.role-card .micro{color:var(--yellow);margin-bottom:12px}
+.role-card h3{color:white}.role-card p{color:#eee2f7;font-size:12px;margin:0}
+.workshop-intro{max-width:800px}
+.agenda-wrap{overflow-x:auto;border:2px solid var(--deep);border-radius:16px;margin-top:24px;background:white}
+.agenda{width:100%;border-collapse:collapse;min-width:650px}
+.agenda th{background:var(--purple);color:white;text-align:left;font:10px 'DM Mono',monospace;text-transform:uppercase;padding:13px}
+.agenda td{border-bottom:1px solid var(--line);padding:12px 13px;font-size:12px;color:#5e5364;vertical-align:top}
+.agenda td:first-child{font-weight:700;color:var(--deep)}
+.agenda tr:last-child td{border-bottom:0}
+.materials{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 28px}
+.material{background:var(--yellow);border:1px solid var(--deep);padding:8px 11px;border-radius:20px;font-size:11px}
+.evidence-label{font:500 10px 'DM Mono',monospace;color:var(--purple);letter-spacing:1.4px;text-transform:uppercase;margin:28px 0 12px}
+.evidence-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin:14px 0 25px}
+.evidence-card{margin:0;min-width:0;background:white;border:1px solid var(--line);border-radius:15px;padding:9px;box-shadow:0 3px 12px rgba(53,19,79,.05)}
+.evidence-card img{display:block;width:100%;height:190px;object-fit:cover;border-radius:10px}
+.evidence-card figcaption{padding:9px 4px 3px;font-size:11px;line-height:1.5;color:var(--muted)}
+.placeholder{
+  border:2px dashed #b58b40;background:#fff7d8;padding:18px;border-radius:13px;
+  color:#80672f;font:10px 'DM Mono',monospace;margin:15px 0
+}
+.placeholder p{color:inherit;font:inherit;margin:0}
+.iteration{
+  background:var(--purple);color:white;border-radius:26px;padding:clamp(22px,4vw,36px);
+  border:3px solid var(--deep);box-shadow:var(--shadow)
+}
+.iteration .kicker{color:var(--yellow)}
+.iteration h2{color:white}
+.iteration>p{color:#f1e6fa;max-width:850px}
+.feedback-strip{
+  display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:stretch;
+  margin:25px 0
+}
+.feedback-card{background:white;color:var(--ink);border-radius:15px;padding:18px}
+.feedback-card p{font-size:12px;margin:0}
+.feedback-arrow{display:grid;place-items:center;color:var(--yellow);font-size:25px}
+.iteration-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:18px}
+.iteration-card{background:var(--paper);color:var(--ink);padding:20px;border-radius:16px}
+.iteration-card h3{font-size:15px}
+.iteration-card p{font-size:12px;color:var(--muted)}
+.iteration-card .media-frame{min-height:180px;margin-top:12px}
+.iteration-card .media-frame img{min-height:180px}
+.iteration-note{background:#fff4c8;color:var(--deep);padding:17px 19px;border-radius:14px;margin-top:17px}
+.iteration-note p{color:var(--deep);font-size:12px;margin:0}
+.prompt-compare{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:15px}
+.prompt{background:white;color:var(--ink);border-radius:14px;padding:17px}
+.prompt .micro{color:var(--purple);margin-bottom:9px}
+.prompt p{font:600 15px/1.45 'Space Grotesk',sans-serif;color:var(--deep);margin:0}
+.finding-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:20px 0 28px}
+.finding-card{padding:20px;border:1.5px solid var(--deep);border-radius:16px;background:white}
+.finding-card:nth-child(2){background:var(--pink)}.finding-card:nth-child(3){background:var(--blue)}.finding-card:nth-child(4){background:var(--yellow)}
+.finding-card .micro{color:var(--purple);margin-bottom:10px}
+.finding-card h3{font-size:17px}.finding-card p{font-size:12px;margin:0}
+.reflection{
+  background:var(--red);color:white;padding:clamp(24px,4vw,38px);border-radius:23px;
+  border:3px solid var(--deep);box-shadow:var(--shadow);margin-top:35px
+}
+.reflection h2{color:white}.reflection p{color:white;max-width:900px}
+.reflection p:last-child{margin-bottom:0}
+.footer{text-align:center;margin-top:75px;padding:24px;color:var(--muted);font:10px 'DM Mono',monospace;letter-spacing:1px}
+.footer .spark{color:var(--red);font-size:18px}
+@media(max-width:800px){
+  .nav{align-items:flex-start;flex-direction:column;gap:10px}
+  .nav-links{gap:12px}
+  .intro-grid{grid-template-columns:1fr}
+  .coin-grid{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .role-grid,.team-role-grid{grid-template-columns:1fr}
+  .role-card{min-height:0}
+}
+@media(max-width:620px){
+  .wrap{padding:18px 16px 55px}
+  .hero{margin-top:12px;padding:42px 25px}
+  .hero h1{letter-spacing:-3px}
+  .hero:before{right:-5px;top:12px;font-size:85px}
+  .hero:after{display:none}
+  .future-grid,.iteration-grid,.finding-grid,.prompt-compare{grid-template-columns:1fr}
+  .feedback-strip{grid-template-columns:1fr}
+  .feedback-arrow{transform:rotate(90deg)}
+  .evidence-grid{grid-template-columns:1fr 1fr}
+  .evidence-card img{height:150px}
+  .media-pair{gap:8px}
+  .media-frame,.media-frame img{min-height:160px}
+  .section{margin:58px 0}
+}
+@media(max-width:420px){
+  .evidence-grid{grid-template-columns:1fr}
+  .evidence-card img{height:210px}
+  .coin-card{height:175px}
+  .coin-face{padding:12px}
+  .box-grid{gap:9px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
+@media print{
+  body{background:white}.nav,.progress{display:none}.wrap{padding:0}
+  .hero,.iteration,.reflection{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .future-more{display:block}
 }
 </style>
 </head>
-
 <body>
-
-<nav class="nav">
+<nav class="nav" aria-label="Main navigation">
   <div class="brand">THE THINKING <span>BOX ✳</span></div>
   <div class="nav-links">
-    <a href="#about">The idea</a>
-    <a href="#box">The box</a>
-    <a href="#workshop">Workshop</a>
-    <a href="#iteration">My iteration</a>
-    <a href="#learnings">Learnings</a>
+    <a href="#about">The idea</a><a href="#future">The future</a><a href="#box">The box</a>
+    <a href="#role">My role</a><a href="#workshop">Workshop</a><a href="#iteration">Iteration</a><a href="#learnings">Learnings</a>
   </div>
 </nav>
+<div class="progress" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
 
-<div class="progress">
-  <div class="progress-fill" id="progressFill"></div>
-</div>
-
-<div class="wrap">
-
+<main class="wrap">
 <header class="hero">
-  <div class="eyebrow">Duke University · Design & Technology Innovation  · Fatima Abdul Aleem  · Fall 2026</div>
+  <div class="eyebrow">Duke University · Design &amp; Technology Innovation · Fall 2026</div>
   <h1>THE THINKING <span>BOX.</span></h1>
-  <p>
-    What if a simple little box could get students to think a little
-    differently? <p><i>A physical classroom tool designed to encourage
-    independent thinking, different perspectives, and human connection
-    as AI becomes part of education.</i></p>
-  </p>
+  <p class="hero-copy">What if a simple little box could help students think a little differently? A physical classroom tool designed to encourage independent thinking, different perspectives, and human connection as AI becomes part of education.</p>
+  <div class="hero-meta">
+    <span class="pill">Design research</span><span class="pill">Co-design workshops</span>
+    <span class="pill">Physical prototype</span><span class="pill">Individual iteration</span>
+  </div>
 </header>
 
 <section class="section" id="about">
-  <div class="section-top">
-    <div class="section-num">01</div>
-    <div class="kicker">Starting with the big question</div>
-  </div>
+  <div class="section-top"><div class="section-num">01</div><div class="kicker">Starting with the big question</div></div>
   <div class="intro-grid">
     <div>
       <h2>Why are we thinking about this?</h2>
-      <p>
-        AI is becoming more common in education, and there are a lot of
-        opportunities for how it can support students and teachers.
-        But there are also concerns about students relying too much on
-        AI instead of developing their own ideas, problem-solving skills,
-        and ability to communicate with others.
-      </p>
-      <p>
-        Our project looks at how AI can be part of education without
-        taking away the parts of learning that come from thinking for
-        yourself, hearing different perspectives, and interacting with
-        other people.
-      </p>
-      <div class="question-card">
-        How might we integrate AI into education while preserving
-        students' cognitive development, social skills, and human connection?
-      </div>
+      <p>AI is becoming more common in education. It can support students and teachers, but relying on it too heavily may leave less room for students to develop their own ideas, problem-solving skills, and communication.</p>
+      <p>Our project explores how AI can be part of education without losing the value of thinking independently, hearing different perspectives, and learning with other people.</p>
+      <div class="question-card">How might we integrate AI into education while preserving students' cognitive development, social skills, and human connection?</div>
     </div>
     <div>
-      <div class="photo tall">
-  <img src="Screenshot 2026-11-29 165029.png" alt="Desirable Scenario">
-  <img src="Screenshot 2026-11-29 165317.png" alt="Undesirable Scenario">
-</div>
-      <div class="caption">The project began with imagining what education could look like in the future.</div>
+      <div class="media-pair">
+        <div class="media-frame"><img src="Screenshot 2026-11-29 165029.png" alt="Project desirable future scenario"></div>
+        <div class="media-frame"><img src="Screenshot 2026-11-29 165317.png" alt="Project undesirable future scenario"></div>
+      </div>
+      <div class="caption">Our future scenarios helped frame the kind of learning experience we wanted to support.</div>
     </div>
   </div>
 </section>
 
-<section class="section">
-  <div class="section-top">
-    <div class="section-num">02</div>
-    <div class="kicker">The future we're working toward</div>
-  </div>
-  <h2>AI in education, but with people still at the center.</h2>
-  <p>
-    Through our futures work, we explored different ways AI could change
-    education. We focused on a preferred future where AI is available
-    as a learning support, but students still have opportunities to
-    think independently, develop their own opinions, and learn from
-    one another.
-  </p>
-
+<section class="section" id="future">
+  <div class="section-top"><div class="section-num">02</div><div class="kicker">The future we're working toward</div></div>
+  <h2>AI in education, with people still at the center.</h2>
+  <p class="lead">We explored two possible futures. Our preferred direction imagines AI as a learning support—not a replacement for human connection, foundational knowledge, or independent thought.</p>
   <div class="future-grid">
-    <div class="future bad">
+    <article class="future bad" id="futureBad">
       <div class="label">✕ A FUTURE WE'RE CONCERNED ABOUT</div>
       <h3>AI does all the thinking.</h3>
-      <p>
-      <p> A student’s day starts off by logging into school from home, as they have been doing since their neighborhood school closed its doors. The student doesn’t have to put much effort and do any thinking because their assignments are completed by AI, graded by AI, and checked by AI detection software that flags and surveils everything they hand in. Neither the student nor their teacher can say how much is actually being learned, and no one fully puts their trust in grades anymore. There is rarely any communication with the teacher or other classmates and they are lonelier and less officiant in communicating than their older siblings who went through a different schooling system. Many of their thoughts, ideas and opinions come straight from AI, and misinformation is hard to differentiate from fact. Down the street, a young neighbor has left school entirely to go into the workforce, because their family can’t afford the time or money for education.</p>
-<p>Across the country, students continue to see little value of a degree in this day and age. AI has taken so much of the workforce that formal education is seen as optional. The few who pursue it are mostly from wealthy families who can pay for it. Many programs have been cut due to lack of enrolment and there is no international students at the remaining universities. People who skip formal education never build the basic knowledge, creativity, or independent thinking that schooling once provided for human minds. </p> 
-
-      </p>
-    </div>
-    <div class="future good">
+      <p>Students complete schoolwork through AI, while teachers and students struggle to know what is actually being learned. Fewer conversations, less trust in assessment, and unequal access weaken the value of education.</p>
+      <div class="future-more">
+        <p>In this scenario, neighborhood schools have closed, students learn remotely, and AI completes, grades, and checks assignments. Some students leave formal education because they see little value in a degree or cannot afford it. Independent thinking, creativity, and communication become harder to develop.</p>
+      </div>
+      <button class="text-toggle" type="button" aria-expanded="false" onclick="toggleFuture('futureBad',this)">Read scenario detail +</button>
+    </article>
+    <article class="future good" id="futureGood">
       <div class="label">✳ OUR PREFERRED FUTURE</div>
       <h3>AI supports the learning.</h3>
-      <p>
-     <p>  A student goes to their public high school for the day. It is accessible to students with different needs and abilities, and bright, engaging, and resource-rich thanks to strong public funding. One resource used across this and other school systems is AI-enabled technology, which supports learning alongside face-to-face interaction with teachers and other students. The student turns in an assignment for their social studies class, clearly explaining where and how they used AI. Their teachers are equally transparent about their own use of AI in lessons and feedback. Down the street at the elementary school, younger students use AI more sparingly as they build foundational knowledge and the ability to think independently. These schools have a strong sense of community and offer a safe and enriching space to build social skills and friendships. Students in rural areas also have access to tools that connect them with teachers and peers, helping them build their own sense of community.</p>
-<p>A few hours away, this student’s older sister is attending a free public university. Strong funding protects a wide range of programs, and the university has empowered her to chart her own path by creating a major that fits her interests and hopes for her future. She feels positive about her trajectory and is learning a lot through a happy medium of human interaction and technology-supported work. Her best friend is an international student who always dreamed of studying in America. Thanks to supportive and well-run visa policies, he was able to study what he wanted in the place where he hopes his future will unfold. </p>
-      </p>
-    </div>
-    <div class="placeholder">
-  <h3>Takeway from the future scenarios</h3>
-  <p>
-    Looking at these two futures made us think about what students
-    could lose if education becomes too dependent on AI. We wanted
-    to explore how students could still develop their own ideas,
-    communicate with others, and learn to consider different
-    perspectives. This became an background point for
-    the Thinking Box.
-  </p>
-</div>
+      <p>AI is available as a resource, while students continue learning through teachers, classmates, foundational knowledge, and face-to-face interaction.</p>
+      <div class="future-more">
+        <p>Schools are accessible, well-resourced community spaces. Students and teachers are transparent about how they use AI, and younger learners use it more sparingly while building foundational skills. Public education and university remain accessible, with room for human interaction and technology-supported work.</p>
+      </div>
+      <button class="text-toggle" type="button" aria-expanded="false" onclick="toggleFuture('futureGood',this)">Read scenario detail +</button>
+    </article>
   </div>
+  <div class="takeaway"><p><strong>What this meant for our intervention:</strong> We wanted to explore how students could continue developing their own ideas, communicate with others, and consider different perspectives—even in a future where AI is readily available.</p></div>
 </section>
 
 <section class="section" id="box">
-  <div class="section-top">
-    <div class="section-num">03</div>
-    <div class="kicker">Meet the intervention</div>
-  </div>
+  <div class="section-top"><div class="section-num">03</div><div class="kicker">Meet the intervention</div></div>
   <h2>A little box with a bigger purpose.</h2>
-  <p>
-  The Thinking Box is a physical, interactive tool that uses perspective
-  coins to encourage students to explore different ideas and ways of
-  thinking. Instead of immediately going with their first answer,
-  students select a coin with a prompt that encourages them to consider
-  something from another point of view.
-</p>
-<p>
-  The goal is to encourage students to think creatively, question their
-  initial ideas, and build on different perspectives through discussion
-  with others. We wanted the box to be something tangible, interesting,
-  and fun for children to interact with, rather than another digital tool.
-  While our future scenario focuses on full access to AI, the Thinking
-  Box supports the human skills we wanted to preserve within that future.
-</p>
-
-  <div class="photo tall">
-  <img src="Screenshot 2026-11-26 104633.png" alt="Thinking Box">
-  <img src="Screenshot 2026-11-29 165753.png" alt="Perspective Coins">
-</div>
-  <div class="caption">The initial Thinking Box prototype and the coins.</div>
-
-  <h3 style="margin-top:35px;">Explore the box</h3>
-  <p>Click a section to see the type of perspective it encourages.</p>
+  <p class="lead">The Thinking Box is a physical, interactive tool that uses perspective coins to encourage students to explore different ideas and ways of thinking. Each coin offers a prompt that helps students look beyond their first answer and consider another point of view.</p>
+  <div class="takeaway"><p><strong>How it connects to our How Might We:</strong> The Thinking Box is not meant to replace AI or become another AI tool. It is a physical way to help students think about what AI gives them, develop their own interpretation, and bring those ideas into conversation with other people.</p></div>
+  <p>We wanted the experience to feel tangible, interesting, and fun—not like another digital tool. The box supports the human skills we wanted to preserve in our AI-rich future scenario.</p>
+  <div class="media-pair" style="margin-top:22px">
+    <div class="media-frame wide"><img src="Screenshot 2026-11-26 104633.png" alt="Initial physical Thinking Box prototype"></div>
+    <div class="media-frame wide"><img src="Screenshot 2026-11-29 165753.png" alt="Thinking Box perspective coins"></div>
+  </div>
+  <div class="caption">The physical prototype and perspective coins.</div>
 
   <div class="box-demo">
     <div class="box-title">THE THINKING BOX</div>
-    <div class="box-sub">PICK A PERSPECTIVE. THINK A LITTLE DIFFERENTLY.</div>
+    <div class="box-sub">PICK A PERSPECTIVE · THINK A LITTLE DIFFERENTLY</div>
+    <p style="text-align:center;font-size:12px">Choose a section to see what kind of thinking it encourages.</p>
     <div class="box-grid">
-      <button class="box-door" onclick="showBox('WHY','Think about the reason behind an idea. What motivates a character, decision, or action?')">
-        <span class="symbol">✳</span>
-        <strong>WHY</strong>
-        <small>Look for the reason</small>
-      </button>
-      <button class="box-door" onclick="showBox('?','Question your first assumption. Is there another way to understand the situation?')">
-        <span class="symbol">?</span>
-        <strong>QUESTION</strong>
-        <small>Challenge your first thought</small>
-      </button>
-      <button class="box-door" onclick="showBox('POV','Consider how someone else might see the same situation. What could be different about their perspective?')">
-        <span class="symbol">↗</span>
-        <strong>POV</strong>
-        <small>See another viewpoint</small>
-      </button>
-      <button class="box-door" onclick="showBox('ACCESSIBILITY','Think about how different backgrounds, experiences, and needs might change the way someone approaches the idea.')">
-        <span class="symbol">♡</span>
-        <strong>ACCESSIBILITY</strong>
-        <small>Consider different experiences</small>
-      </button>
+      <button class="box-door" type="button" onclick="showBox('WHY','Think about the reason behind an idea. What motivates a character, decision, or action?')"><span class="symbol">✳</span><strong>WHY</strong><small>Look for the reason</small></button>
+      <button class="box-door" type="button" onclick="showBox('QUESTION','Challenge your first assumption. Is there another way to understand the situation?')"><span class="symbol">?</span><strong>QUESTION</strong><small>Challenge your first thought</small></button>
+      <button class="box-door" type="button" onclick="showBox('POV','Consider how someone else might see the same situation. What could be different about their perspective?')"><span class="symbol">↗</span><strong>POV</strong><small>See another viewpoint</small></button>
+      <button class="box-door" type="button" onclick="showBox('ACCESSIBILITY','Think about how different backgrounds, experiences, and needs might change the way someone approaches an idea.')"><span class="symbol">♡</span><strong>ACCESSIBILITY</strong><small>Consider different experiences</small></button>
     </div>
-    <div id="box-message">Choose one of the sections above to explore a perspective!</div>
+    <div id="box-message" role="status" aria-live="polite">Choose one of the sections above to explore a perspective.</div>
   </div>
 
   <h3 style="margin-top:38px;">A look at the perspective coins in action</h3>
-  <p>These are an examples of the types of promopts students could draw.</p>
+  <p>These are examples of the types of prompts students could draw.</p>
   <div class="example">
     <h3>What could this look like in a classroom?</h3>
     <p>
       Imagine a class reading <em>The Great Gatsby</em>. The teacher
-      dicusses on the book as students use AI and other sources to answer. Then
-      the students draw a coin, uses its prompt to think about the discussion,
-      and speak on their idea with classmates. The coin can then be
-      flipped and passed to another student, who continues the discussion
+      discusses the book as students use AI and other sources to answer.
+      Then the students draw a coin, use its prompt to think about the
+      discussion, and share their ideas with classmates. The coin can then
+      be flipped and passed to another student, who continues the discussion
       using that same perspective.
     </p>
   </div>
   <div class="coin-instruction">CLICK EACH COIN TO FLIP IT OVER</div>
 
   <div class="coin-grid">
-    <div class="coin-card" onclick="this.classList.toggle('flipped')">
-      <div class="coin-inner">
-        <div class="coin-face coin-front">
-          <strong>WHY</strong><small>FLIP ME ↻</small>
-        </div>
-        <div class="coin-face coin-back">
-          <small>THINK ABOUT IT</small>
-          <p>Why does Gatsby go to such great lengths to be with Daisy?</p>
-        </div>
-      </div>
-    </div>
-    <div class="coin-card" onclick="this.classList.toggle('flipped')">
-      <div class="coin-inner">
-        <div class="coin-face coin-front">
-          <strong>?</strong><small>FLIP ME ↻</small>
-        </div>
-        <div class="coin-face coin-back">
-          <small>QUESTION IT</small>
-          <p>Is Gatsby in love with Daisy herself, or with the idea of who he wants her to be?</p>
-        </div>
-      </div>
-    </div>
-    <div class="coin-card" onclick="this.classList.toggle('flipped')">
-      <div class="coin-inner">
-        <div class="coin-face coin-front">
-          <strong>POV</strong><small>FLIP ME ↻</small>
-        </div>
-        <div class="coin-face coin-back">
-          <small>SEE IT DIFFERENTLY</small>
-          <p>How might Daisy view Gatsby's actions differently than Gatsby Does?</p>
-        </div>
-      </div>
-    </div>
-    <div class="coin-card" onclick="this.classList.toggle('flipped')">
-      <div class="coin-inner">
-        <div class="coin-face coin-front">
-          <strong>ACCESSIBILITY</strong><small>FLIP ME ↻</small>
-        </div>
-        <div class="coin-face coin-back">
-          <small>THINK BEYOND</small>
-          <p>How might someone's different life experiences or opportunities influence how they interpret Gatsby's pursuit of Daisy?</p>
-        </div>
-      </div>
-    </div>
+    <div class="coin-card"><button type="button" aria-label="Flip WHY coin" onclick="this.closest('.coin-card').classList.toggle('flipped')"><div class="coin-inner"><div class="coin-face coin-front"><strong>WHY</strong><small>FLIP ME ↻</small></div><div class="coin-face coin-back"><small>THINK ABOUT IT</small><p>Why does Gatsby go to such great lengths to be with Daisy?</p></div></div></button></div>
+    <div class="coin-card"><button type="button" aria-label="Flip QUESTION coin" onclick="this.closest('.coin-card').classList.toggle('flipped')"><div class="coin-inner"><div class="coin-face coin-front"><strong>?</strong><small>FLIP ME ↻</small></div><div class="coin-face coin-back"><small>QUESTION IT</small><p>Is Gatsby in love with Daisy herself, or with the idea of who he wants her to be?</p></div></div></button></div>
+    <div class="coin-card"><button type="button" aria-label="Flip POV coin" onclick="this.closest('.coin-card').classList.toggle('flipped')"><div class="coin-inner"><div class="coin-face coin-front"><strong>POV</strong><small>FLIP ME ↻</small></div><div class="coin-face coin-back"><small>SEE IT DIFFERENTLY</small><p>How might Daisy view Gatsby's actions differently than Gatsby does?</p></div></div></button></div>
+    <div class="coin-card"><button type="button" aria-label="Flip ACCESSIBILITY coin" onclick="this.closest('.coin-card').classList.toggle('flipped')"><div class="coin-inner"><div class="coin-face coin-front"><strong>ACCESSIBILITY</strong><small>FLIP ME ↻</small></div><div class="coin-face coin-back"><small>THINK BEYOND</small><p>How might someone's different life experiences or opportunities influence how they interpret Gatsby's pursuit of Daisy?</p></div></div></button></div>
+  </div>
+</section>
+
+<section class="section" id="role">
+  <div class="section-top"><div class="section-num">04</div><div class="kicker">My role and process</div></div>
+  <h2>Building the idea as a team.</h2>
+  <p class="lead">This was a collaborative project. My contributions focused on developing the physical prototype, shaping the user experience, and helping facilitate the workshops.</p>
+  <div class="role-grid">
+    <article class="role-card"><div class="micro">01 / Physical prototype</div><h3>Making it tangible</h3><p>I worked on turning the concept into a physical prototype, using Fusion 360 and CAD to develop the box and coins, then using 3D printing to bring the design into physical form.</p></article>
+    <article class="role-card"><div class="micro">02 / User experience</div><h3>Thinking through use</h3><p>I worked with my team to develop how people would interact with the box, how the coins could be introduced, and how the tool might work in an educational setting.</p></article>
+    <article class="role-card"><div class="micro">03 / Facilitation</div><h3>Learning from people</h3><p>I helped introduce the Thinking Box, explain the coins, guide activities, and observe how participants interpreted the prompts. Their responses helped identify what needed to change.</p></article>
   </div>
 
-<section class="section">
-  <div class="section-top">
-    <div class="section-num">04</div>
-    <div class="kicker">My role and process</div>
-  </div>
-  <h2>Building the idea as a team.</h2>
-  <div class="role-card">
-    <h3>Developing the physical prototype</h3>
-<p>
-  I worked on turning the Thinking Box concept into a physical
-  prototype. Using Fusion 360, I used CAD to prototype the box and coins and
-  used 3D printing to bring the design into a physical form.
-</p>
-    <h3>Developing the user experience</h3>
-    <p>
-      Throughout this project, I have been involved in developing the
-      Thinking Box concept and working with my team to plan how we could
-      introduce it to participants and learn more about how it might work
-      in an educational setting.
-    </p>
-    <h3>Developing the Facilitation</h3>
-    <p>
-  I was also involved in facilitating the two workshops, where I helped
-  introduce the Thinking Box, explain how the coins could be used, and
-  guide participants through the activities. I paid attention to how
-  people interacted with the physical box, interpreted the prompts, and
-  approached the brainstorming activities. This helped me understand
-  how the intervention could be improved based on actual participant
-  interactions rather than just how we originally imagined people would
-  use it.</p>
-    <p>
-      Our process has included developing the future scenarios, creating
-      the physical intervention, planning a facilitation workshop, and gathering feedback that can help us to continue improving the idea.
-    </p>
+  <h3 style="margin-top:30px">Our workshop roles</h3>
+  <p>We divided the facilitation so each person had a clear part in guiding the 40-minute workshop.</p>
+  <div class="team-role-grid">
+    <article class="team-role"><div class="micro">Laura</div><h3>Opening + closing</h3><p>Led the introduction, Rose, Bud, Thorn warm-up, and final wrap-up and takeaway.</p></article>
+    <article class="team-role"><div class="micro">Fatima</div><h3>Introducing + sharing</h3><p>Presented the Thinking Box, then helped guide the sketching, sharing, and closing activity.</p></article>
+    <article class="team-role"><div class="micro">Dhanvi</div><h3>Brainstorming + coins</h3><p>Led the brainstorming activity and guided participants as they selected and used a perspective coin.</p></article>
   </div>
 </section>
 
 <section class="section" id="workshop">
-  <div class="section-top">
-    <div class="section-num">05</div>
-    <div class="kicker">Facilitation workshop</div>
-  </div>
+  <div class="section-top"><div class="section-num">05</div><div class="kicker">Co-design and facilitation</div></div>
   <h2>Getting other people involved.</h2>
-  <p>
-  We facilitated two workshops to get input from participants and
-  explore how they would interact with the Thinking Box. We wanted
-  to see how the perspective coins could encourage people to approach
-  an activity differently, consider new ideas, and think about the
-  role of human skills in our future scenario of full AI access in
-  education.
-</p>
-<p>
-  Participants started by discussing their thoughts on AI through
-  a Rose, Bud, Thorn activity before moving into brainstorming.
-  They then selected perspective coins to challenge or expand their
-  initial ideas and created sketches of their concepts. This gave us
-  an opportunity to see how people interpreted the prompts, what
-  worked well, and what we could improve.
-</p>
-
-  <div class="photo">
-    ADD WORKSHOP SETUP / MATERIALS PHOTO
+  <div class="workshop-intro">
+    <p>We facilitated two workshops to understand how participants interacted with the Thinking Box and how the coins shaped their thinking. Participants began with a Rose, Bud, Thorn warm-up, brainstormed ideas, selected perspective coins, and sketched concepts.</p>
+    <p>The workshops helped us see how people interpreted the prompts, what made the physical tool engaging, and where the connection between the intervention and our future scenario needed to be clearer.</p>
   </div>
- 
-  <h3 style="margin-top:38px;">The 40-minute Facilitation</h3>
-  <p>Walk through the activities below to see how the workshop was ran.</p>
 
-  <table class="agenda">
-    <thead>
-      <tr><th>Activity</th><th>Time</th><th>What happens</th><th>Lead</th></tr>
-    </thead>
-    <tbody>
-      <tr><td>Introduction</td><td>5 min</td><td>Introduce the future states, workshop goals, and participant roles.</td><td>Laura</td></tr>
-      <tr><td>Warm-up</td><td>5 min</td><td>Rose, Bud, Thorn: what is useful about AI, where might it hinder learning, and what possibilities could support our preferred future?</td><td>Laura</td></tr>
-      <tr><td>Intervention presentation</td><td>5 min</td><td>Explain the Thinking Box and how the coins work in a classroom and during the workshop.</td><td>Fatima</td></tr>
-      <tr><td>Brainstorming</td><td>7 min</td><td>Groups of 2–3 brainstorm ways AI can be available while supporting social skills, cognitive development, and human connection.</td><td>Dhanvi</td></tr>
-      <tr><td>Draw a coin</td><td>8 min</td><td>Each group selects a coin and uses its perspective prompt to challenge or expand the initial idea.</td><td>Dhanvi</td></tr>
-      <tr><td>Sketch</td><td>5 min</td><td>Groups sketch their updated idea on a large sheet of paper.</td><td>Fatima</td></tr>
-      <tr><td>Share and close</td><td>3 min</td><td>Share the original idea, coin perspective, and final sketch. Place the coin in a four-section matrix.</td><td>Fatima</td></tr>
-    </tbody>
-    <tr><td>Final Wrap and Takeway</td><td>2 min</td><td>Closing statements and have participates take a blank coin to pass a takeaway forward.</td><td>Laura</td></tr>
-    </tbody>
-  </table>
+  <!-- Replace this placeholder with your actual workshop setup/materials photo. -->
+  <div class="placeholder"><p>PHOTO TO ADD: workshop setup / Thinking Box and materials arranged before participants arrived.</p></div>
 
+  <h3 style="margin-top:30px">The 40-minute workshop</h3>
+  <p>Explore the run-of-show, including the activity lead and what participants did.</p>
+  <div class="agenda-wrap">
+    <table class="agenda">
+      <thead><tr><th>Activity</th><th>Time</th><th>What happens</th><th>Lead</th></tr></thead>
+      <tbody>
+        <tr><td>Introduction</td><td>5 min</td><td>Introduce the future states, workshop goals, and participant roles.</td><td>Laura</td></tr>
+        <tr><td>Warm-up</td><td>5 min</td><td>Rose, Bud, Thorn: discuss what is useful about AI, where it might hinder learning, and what possibilities could support the preferred future.</td><td>Laura</td></tr>
+        <tr><td>Intervention presentation</td><td>5 min</td><td>Explain the Thinking Box and how the coins work in a classroom and during the workshop.</td><td>Fatima</td></tr>
+        <tr><td>Brainstorming</td><td>7 min</td><td>Groups of 2–3 brainstorm ways AI can be available while supporting social skills, cognitive development, and human connection.</td><td>Dhanvi</td></tr>
+        <tr><td>Draw a coin</td><td>8 min</td><td>Each group selects a coin and uses its perspective prompt to challenge or expand the initial idea.</td><td>Dhanvi</td></tr>
+        <tr><td>Sketch</td><td>5 min</td><td>Groups sketch their updated idea on a large sheet of paper.</td><td>Fatima</td></tr>
+        <tr><td>Share and close</td><td>3 min</td><td>Share the original idea, coin perspective, and final sketch. Place the coin in a four-section matrix.</td><td>Fatima</td></tr>
+        <tr><td>Final wrap + takeaway</td><td>2 min</td><td>Close with final reflections and invite participants to take a blank coin to pass a takeaway forward.</td><td>Laura</td></tr>
+      </tbody>
+    </table>
+  </div>
   <div class="materials">
-    <p><h5>Materials needed for the workshop:</h5></p>
-    <p>
-    <span class="material">Thinking Box + coins</span>
-    <span class="material">Blank coins</span>
-    <span class="material">Slides</span>
-    <span class="material">Large paper</span>
-    <span class="material">Sticky notes</span>
-    <span class="material">Sharpies</span></p>
+    <span class="material">Thinking Box + coins</span><span class="material">Blank coins</span>
+    <span class="material">Slides</span><span class="material">Large paper</span>
+    <span class="material">Sticky notes</span><span class="material">Sharpies</span>
   </div>
-  
-<h3 class="evidence-label">Participants collaborating and using the Thinking Box</h3>
 
-<div class="evidence-grid">
-  <figure class="evidence-card">
-    <img src="PARTICIPANT_PHOTO_1.png" alt="Participants working together during the workshop">
-    <figcaption>Participants working together during the workshop.</figcaption>
-  </figure>
-
-  <figure class="evidence-card">
-    <img src="PARTICIPANT_PHOTO_2.png" alt="Participants interacting with the Thinking Box">
-    <figcaption>Participants interacting with the Thinking Box and perspective coins.</figcaption>
-  </figure>
-
-  <figure class="evidence-card">
-    <img src="PARTICIPANT_PHOTO_3.png" alt="Participants discussing their ideas">
-    <figcaption>Participants discussing their ideas and different perspectives.</figcaption>
-  </figure>
-</div>
-
-<h3 class="evidence-label">Workshop outputs</h3>
-
-<div class="evidence-grid">
-  <figure class="evidence-card">
-    <img src="WORKSHOP_OUTPUT_1.png" alt="Rose Bud Thorn activity results">
-    <figcaption>Rose, Bud, Thorn activity and initial thoughts about AI.</figcaption>
-  </figure>
-
-  <figure class="evidence-card">
-    <img src="WORKSHOP_OUTPUT_2.png" alt="Thinking Box feedback matrix">
-    <figcaption>Feedback matrix showing how participants responded to the coins.</figcaption>
-  </figure>
-
-  <figure class="evidence-card">
-    <img src="WORKSHOP_OUTPUT_3.png" alt="Participant sketches from the workshop">
-    <figcaption>Participant sketches and ideas developed during the activity.</figcaption>
-  </figure>
-</div>
+  <h3 class="evidence-label">Participants collaborating and using the Thinking Box</h3>
+  <div class="evidence-grid">
+    <figure class="evidence-card"><img src="PARTICIPANT_PHOTO_1.png" alt="Participants working together during the workshop"><figcaption>Participants working together during the workshop.</figcaption></figure>
+    <figure class="evidence-card"><img src="PARTICIPANT_PHOTO_2.png" alt="Participants interacting with the Thinking Box"><figcaption>Participants interacting with the Thinking Box and perspective coins.</figcaption></figure>
+    <figure class="evidence-card"><img src="PARTICIPANT_PHOTO_3.png" alt="Participants discussing ideas"><figcaption>Participants discussing ideas and different perspectives.</figcaption></figure>
+  </div>
+  <h3 class="evidence-label">Workshop outputs</h3>
+  <div class="evidence-grid">
+    <figure class="evidence-card"><img src="WORKSHOP_OUTPUT_1.png" alt="Rose Bud Thorn activity results"><figcaption>Rose, Bud, Thorn activity and initial thoughts about AI.</figcaption></figure>
+    <figure class="evidence-card"><img src="WORKSHOP_OUTPUT_2.png" alt="Thinking Box feedback matrix"><figcaption>Feedback matrix showing how participants responded to the coins.</figcaption></figure>
+    <figure class="evidence-card"><img src="WORKSHOP_OUTPUT_3.png" alt="Participant sketches"><figcaption>Participant sketches and ideas developed during the activity.</figcaption></figure>
+  </div>
 </section>
 
 <section class="section" id="iteration">
-  <div class="section-top">
-    <div class="section-num">06</div>
-    <div class="kicker">Post workshop iteration</div>
-  </div>
-
+  <div class="section-top"><div class="section-num">06</div><div class="kicker">Post workshop iteration</div></div>
   <div class="iteration">
     <div class="kicker">Taking the intervention further ✳</div>
-<h2>Making the box work better.</h2>
-<p>
-  After facilitating the two workshops, I started thinking more about
-  how the Thinking Box could be used and what its purpose should be.
-  One piece of feedback we received was that the intervention did not
-  directly match our original How Might We question. We were asking
-  participants to imagine a future where students have full access to
-  AI, but some of our coins were encouraging limited or no screen access.
-</p>
-<p>
-  Another piece of feedback was that the Thinking Box could be used
-  outside of education, such as in other workshops or workplace
-  settings. This made me think about how the box could be a more
-  flexible tool for encouraging different perspectives and creative
-  thinking, rather than something that needs to be directly integrated
-  into everyday classroom learning.
-</p>
-<p>
-  I still wanted to keep the original idea of having something
-  tangible, interesting, and fun for children. The physical box and
-  coins were intentional because we wanted students to have something
-  they could interact with instead of relying on another screen.
-  My iteration focuses on keeping that experience while making the
-  purpose and use of the box clearer and more adaptable to different
-  activities and groups.
-</p>
+    <h2>Making the box work better.</h2>
+    <p>After facilitating the two workshops, I started thinking more about how the Thinking Box could be used and what its purpose should be. One piece of feedback we received was that the intervention did not fully connect to our original How Might We question. We were asking participants to imagine a future where students have full access to AI, but it was not always clear how the Thinking Box fit into that future.</p>
+    <p>One question from a participant really made me think: if students already have access to AI, why couldn't they just use AI to answer the perspective prompt too? I realized that the way we explained the box made it sound like the coin was just giving students another question for AI to answer. I wanted to make the purpose of the coin clearer and think about how it could add something different to the learning experience.</p>
 
-<div class="iteration-grid">
-  <div class="iteration-card">
-    <h3>BEFORE</h3>
-    <p>The original Thinking Box and perspective coins.</p>
-    <div class="photo">
-      <img src="Screenshot 2026-11-29 173009.png" alt="Initial Design">
+    <div class="feedback-strip">
+      <div class="feedback-card"><div class="micro">What wasn't working</div><p>Students were already using AI and other sources to discuss the book. Then they were given a coin with another prompt. It was not clear what the coin added or why students needed it if AI could respond to the prompt too.</p></div>
+      <div class="feedback-arrow" aria-hidden="true">→</div>
+      <div class="feedback-card"><div class="micro">What I focused on</div><p>Making the coin's role different from AI: AI can help students explore a topic, while the coin guides students to question, develop their own ideas, and discuss different perspectives with each other.</p></div>
     </div>
-  </div>
-  <div class="iteration-card">
-    <h3>AFTER / IN PROGRESS</h3>
-    <p>My individual iteration of the Thinking Box.</p>
-    <div class="photo">ADD UPDATED SKETCH OR PROTOTYPE</div>
-  </div>
-</div>
-  </div>
-  </div>
-  <h3 style="margin-top:35px;">Designing my Iteration</h3>
-  <div class="iteration-ideas">
-    <div class="idea">
-  <h3>01. Revising the prompts</h3>
-  <p>
-    Replace the no or limited screens coin with:
-    "How might students' brainstorming change if they had full access
-    to AI?" This better reflects the future scenario we asked
-    participants to imagine.
-  </p>
-</div>
-<div class="idea">
-  <h3>02. Expanding the use</h3>
-  <p>
-    Explore how the Thinking Box could be used in classrooms,
-    workshops, and workplace settings to encourage brainstorming,
-    perspective-taking, and collaboration.
-  </p>
-</div>
-<div class="idea">
-  <h3>03. Making the experience clearer</h3>
-  <p>
-    Make the purpose of each coin and the instructions for using the
-    box clearer, while still allowing participants to interpret
-    prompts and develop their own ideas.
-  </p>
-</div>
-    
-<div class="iteration-grid">
-  <div class="iteration-card">
-    <h3>BEFORE</h3>
-    <p>The original Thinking Box and perspective coins.</p>
-    <div class="photo">
-      <img src="ORIGINAL_BOX.png" alt="Original Thinking Box design">
+
+    <h3 style="color:white;margin-top:26px">Before → After</h3>
+    <div class="iteration-grid">
+      <article class="iteration-card">
+        <h3>BEFORE · Original classroom flow</h3>
+        <p>Students use AI and other sources to discuss a book or topic. After that, they draw a coin and respond to its perspective prompt.</p>
+        <div class="media-frame"><span>ORIGINAL CLASSROOM USE / EXISTING SLIDE OR DIAGRAM</span></div>
+      </article>
+      <article class="iteration-card">
+        <h3>AFTER · Revised classroom flow</h3>
+        <p>Students use AI as a starting point, then use the coin to question or build on what AI shared, form their own interpretation, and bring that thinking into a discussion with classmates.</p>
+        <div class="media-frame"><span>ADD YOUR UPDATED CLASSROOM FLOW / SKETCH HERE</span></div>
+      </article>
     </div>
-  </div>
 
-  <div class="iteration-card">
-    <h3>AFTER / IN PROGRESS</h3>
-    <p>My individual iteration of the Thinking Box.</p>
-    <div class="photo">
-      <img src="UPDATED_BOX.png" alt="Updated Thinking Box design">
+    <h3 style="color:white;margin-top:28px">How I would change the interaction</h3>
+    <p>The coins themselves can stay the same for now. The main change is how students use them after interacting with AI.</p>
+    <div class="steps iteration-steps">
+      <div class="step"><b>01 / START WITH AI</b><h3>Explore</h3><p>Students use AI and the text or lesson material to gather information and initial ideas.</p></div>
+      <div class="step"><b>02 / PICK A COIN</b><h3>Choose a perspective</h3><p>Students draw a WHY, QUESTION, POV, or ACCESSIBILITY coin.</p></div>
+      <div class="step"><b>03 / THINK FOR YOURSELF</b><h3>Challenge the response</h3><p>Instead of asking AI to answer the coin, students use it to question what they read, notice what might be missing, and form their own interpretation.</p></div>
+      <div class="step"><b>04 / SHARE</b><h3>Build together</h3><p>Students explain their thinking, listen to classmates, and pass the coin so another person can add a different perspective.</p></div>
     </div>
-  </div>
-</div>
 
-<div class="idea">
-  <h3>01. Revising the prompts</h3>
-  <p>
-    Replace the no or limited screens coin with:
-    "How might students' brainstorming change if they had full access
-    to AI?" This better reflects the future scenario we asked
-    participants to imagine.
-  </p>
-  <p><strong>Proposed prompt iteration:</strong></p>
-  <div class="photo">
-    <img src="UPDATED_AI_COIN.png" alt="Revised perspective coin prompt">
-  </div>
-</div>
-
-<div class="idea">
-  <h3>02. Expanding the use</h3>
-  <p>
-    Explore how the Thinking Box could be used in classrooms,
-    workshops, and workplace settings to encourage brainstorming,
-    perspective-taking, and collaboration.
-  </p>
-</div>
-
-<div class="idea">
-  <h3>03. Making the experience clearer</h3>
-  <p>
-    Make the purpose of each coin and the instructions for using the
-    box clearer, while still allowing participants to interpret
-    prompts and develop their own ideas.
-  </p>
-</div>
-
-  </div>
-
-  <div class="placeholder">
-    <p>✳ ADD UPDATED DESIGN SKETCHES, PHOTOS, DIMENSIONS, AND WHAT I CHANGED AFTER DEVELOPING THE ITERATION.</p>
+    <div class="iteration-note"><p><strong>How this connects to our How Might We:</strong> The box does not need to do the same thing as AI. AI can be available as a resource, while the Thinking Box creates a moment for students to think about the information for themselves and connect with other people. This gives the coins a clearer purpose within a future where AI is already part of education.</p></div>
+    <div class="iteration-note"><p><strong>What I am iterating on:</strong> I am not changing the original classroom coin designs or the workshop-specific coins here. I am iterating on the classroom interaction and the way the Thinking Box is explained, so it is clearer why students use it alongside AI.</p></div>
   </div>
 </section>
 
 <section class="section" id="learnings">
-  <div class="section-top">
-    <div class="section-num">07</div>
-    <div class="kicker">What comes next</div>
-  </div>
-  
-<h3 class="evidence-label">Key findings from the workshops</h3>
-
-<div class="finding-grid">
-  <div class="finding-card">
-    <h3>01. Physical interaction</h3>
-    <p>
-      Participants enjoyed having something physical to interact
-      with and take away. People from the first group also showed
-      their coins to the second group.
-    </p>
+  <div class="section-top"><div class="section-num">07</div><div class="kicker">What I learned</div></div>
+  <h2>What the workshops showed us.</h2>
+  <p class="lead">Across both sessions, we gathered feedback through Rose, Bud, Thorn, the Thinking Box feedback matrix, participant discussions, and final sketches.</p>
+  <div class="finding-grid">
+    <article class="finding-card"><div class="micro">01 / Engagement</div><h3>The physical experience mattered.</h3><p>Participants enjoyed having something tangible to interact with and take away. People from the first group also showed their coins to the second group.</p></article>
+    <article class="finding-card"><div class="micro">02 / Alignment</div><h3>The future scenario matters.</h3><p>The no or limited screens coin did not fit a scenario where students have full access to AI and technology.</p></article>
+    <article class="finding-card"><div class="micro">03 / Participation</div><h3>People think in different ways.</h3><p>Sketches varied: some participants drew pictures, others made diagrams, and some used words. Instructions should be clear without limiting creativity.</p></article>
+    <article class="finding-card"><div class="micro">04 / Opportunity</div><h3>The tool could travel.</h3><p>Participants suggested the Thinking Box could also be useful in workshops and workplace settings, beyond everyday classroom use.</p></article>
+    <article class="finding-card"><div class="micro">05 / Purpose</div><h3>What does the coin add?</h3><p>A participant asked why students could not use AI to answer the coin prompt too. This showed me that we needed to explain more clearly how the coin supports students' own thinking and discussion.</p></article>
   </div>
 
-  <div class="finding-card">
-    <h3>02. The future scenario matters</h3>
-    <p>
-      Some of the coins did not fit the future we asked participants
-      to imagine. The no or limited screens coin was a good example
-      because our scenario actually had full access to AI and technology.
-    </p>
-  </div>
-
-  <div class="finding-card">
-    <h3>03. Different ways of thinking</h3>
-    <p>
-      Participants approached the sketching activity differently.
-      Some drew pictures, others made diagrams, and some used words.
-    </p>
-  </div>
-
-  <div class="finding-card">
-    <h3>04. Beyond the classroom</h3>
-    <p>
-      Participants suggested that the Thinking Box could be useful
-      beyond education, including other workshops and workplace
-      settings.
-    </p>
-  </div>
-</div>
-
-<h3 class="evidence-label">What these findings mean for the intervention</h3>
-
-<div class="finding-grid">
-  <div class="finding-card">
-    <h3>Keep the physical experience</h3>
-    <p>
-      The physical box and coins were an important part of the
-      experience. Future iterations should keep the interaction
-      while improving how the box is used.
-    </p>
-  </div>
-
-  <div class="finding-card">
-    <h3>Align the prompts with the future</h3>
-    <p>
-      The prompts should reflect the assumptions of the future
-      scenario, including full access to AI, rather than asking
-      participants to imagine a different future.
-    </p>
-  </div>
-
-  <div class="finding-card">
-    <h3>Allow different interpretations</h3>
-    <p>
-      Instructions should explain what participants are being asked
-      to do while still allowing different ways to communicate ideas.
-    </p>
-  </div>
-
-  <div class="finding-card">
-    <h3>Explore other settings</h3>
-    <p>
-      The Thinking Box could be explored as a flexible facilitation
-      tool for different groups and activities, not only everyday
-      classroom use.
-    </p>
-  </div>
-</div>
-
-  <h2>Learning from the workshop.</h2>
-  <p>
-  The two workshops helped us understand how participants responded
-  to the Thinking Box, what ideas they developed, and how the
-  perspective coins influenced their brainstorming. We gathered
-  feedback through the Rose, Bud, Thorn activity, the Thinking Box
-  feedback matrix, participant discussions, and their final sketches.
-</p>
-<p>
-  Looking across both sessions, we identified a few things that
-  worked well and some areas where we needed to be more intentional
-  about the intervention and how we introduced it.
-</p>
-
-  <div class="learning-grid">
-    <div class="learning">
-      <div class="learning">
-  <h3>The physical experience</h3>
-  <p>
-    Participants enjoyed having something physical to interact with
-    and take away. We also heard that people from the first group
-    were showing their coins to the second group of facilitators.
-  </p>
-</div>
-<div class="learning">
-  <h3>The prompts and future scenario</h3>
-  <p>
-    Some of the coins did not fit the future we asked participants
-    to imagine. The no or limited screens coin was a good example
-    because our scenario actually had full access to AI and technology.
-  </p>
-</div>
-<div class="learning">
-  <h3>Different interpretations</h3>
-  <p>
-    Participants approached the sketching activity differently.
-    Some drew pictures, others made diagrams, and some used words.
-    We learned that clearer instructions could help us get more
-    specific outputs without limiting creativity.
-  </p>
-</div>
-<div class="learning">
-  <h3>More ways to use the box</h3>
-  <p>
-    Participants suggested that the Thinking Box could be useful
-    beyond education, including other workshops and workplace
-    settings. This gave us another direction to explore for
-    future iterations.
-  </p>
-</div>
-  </div>
-
-  <div class="photo" style="margin-top:25px;">
-    ADD ACTUAL WORKSHOP PHOTOS / PARTICIPANT SKETCHES / MATRIX
-  </div>
-
-  <div class="final-note" style="margin-top:55px;">
+  <div class="reflection">
     <div class="eyebrow">A little reflection</div>
     <h2>Keeping the human part of learning.</h2>
-    <p>
-  This project helped me think about how a physical intervention
-  can encourage people to approach ideas differently, especially
-  in a future where AI is readily available. One of the biggest
-  things I learned from the workshops was that the intervention
-  does not necessarily need to integrate AI itself to support
-  the human skills we wanted to preserve. The Thinking Box can
-  instead create opportunities for people to think creatively,
-  consider different perspectives, and interact with others.
-</p>
-<p>
-  Facilitating the two workshops also taught me the importance
-  of being flexible and observant. We had to be prepared for
-  participants to ask difficult questions or take discussions
-  in unexpected directions. At the same time, giving people
-  space to explore those conversations helped us receive some
-  really valuable feedback. I also learned that providing enough
-  context and clear instructions can make a big difference in
-  how participants approach an activity.
-</p>
-<p>
-  Having two sessions allowed us to take feedback from the first
-  group and apply what we could to the second. This helped us
-  become more intentional about explaining the Thinking Box
-  and its connection to our future scenario.
-</p>
-<p>
-  If I continued this project, I would want to explore the
-  Thinking Box as a more flexible facilitation tool while
-  keeping the physical experience that made it interesting
-  for children in the first place. I would also continue
-  testing the prompts and physical design with different
-  groups to see how it could be used in different settings.
-</p>
+    <p>This project helped me understand that an intervention does not need to integrate AI itself to support the human skills we wanted to preserve. The Thinking Box can create opportunities for people to think creatively, consider different perspectives, and interact with others—even when AI is readily available.</p>
+    <p>Facilitating the workshops also taught me to be flexible and observant. Participants sometimes asked difficult questions or took discussions in unexpected directions. Giving them room to explore those conversations helped us receive valuable feedback. I also learned how much clear context and instructions can shape the way people approach an activity.</p>
+    <p>Having two sessions allowed us to apply what we learned from the first group to the second. If I continued the project, I would test the revised prompts and explore how the Thinking Box could work as a flexible facilitation tool in different settings.</p>
   </div>
 </section>
 
-<footer class="footer">
-  <br><br>
-  DUKE UNIVERSITY · DESIGN & TECHNOLOGY INNOVATION · FATIMA ABDUL ALEEM  · FALL 2026
-</footer>
-
-</div>
+<footer class="footer">DUKE UNIVERSITY · DESIGN & TECHNOLOGY INNOVATION · FALL 2026 · FATIMA ABDUL ALEEM<br><span class="spark">✳</span></footer>
+</main>
 
 <script>
-function showBox(title, description) {
-  document.getElementById('box-message').innerHTML =
-    '<strong>' + title + ':</strong> ' + description;
+function showBox(title,description){
+  const message=document.getElementById('box-message');
+  message.textContent=title+': '+description;
 }
-
-function toggleActivity(button) {
-  const activity = button.parentElement;
-  const wasOpen = activity.classList.contains('open');
-
-  document.querySelectorAll('.activity').forEach(item => {
-    item.classList.remove('open');
-    const label = item.querySelector('.activity-head span');
-    if (label) label.textContent = '+ OPEN';
-  });
-
-  if (!wasOpen) {
-    activity.classList.add('open');
-    button.querySelector('span').textContent = '− CLOSE';
-  }
+function toggleFuture(id,button){
+  const card=document.getElementById(id);
+  const expanded=card.classList.toggle('expanded');
+  button.setAttribute('aria-expanded',String(expanded));
+  button.textContent=expanded?'Close scenario −':'Read scenario detail +';
 }
-
-window.addEventListener('scroll', () => {
-  const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-  const progress = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
-  document.getElementById('progressFill').style.width = progress + '%';
-});
+function updateProgress(){
+  const scrollable=document.documentElement.scrollHeight-window.innerHeight;
+  const progress=scrollable>0?(window.scrollY/scrollable)*100:0;
+  document.getElementById('progressFill').style.width=progress+'%';
+}
+window.addEventListener('scroll',updateProgress,{passive:true});
+updateProgress();
 </script>
-
 </body>
 </html>
