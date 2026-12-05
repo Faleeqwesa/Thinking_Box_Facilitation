@@ -92,6 +92,70 @@ a { color: inherit; }
   transition: width .2s;
 }
 
+
+/* Workshop evidence and portfolio additions */
+
+.evidence-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin: 24px 0;
+}
+
+.evidence-card {
+  min-width: 0;
+}
+
+.evidence-card img {
+  display: block;
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.evidence-card figcaption {
+  margin-top: 9px;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.evidence-label {
+  margin: 28px 0 10px;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.finding-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 24px 0;
+}
+
+.finding-card {
+  padding: 20px;
+  border: 1px solid currentColor;
+  border-radius: 12px;
+}
+
+.finding-card h3 {
+  margin-top: 0;
+}
+
+@media (max-width: 700px) {
+  .evidence-grid,
+  .finding-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .evidence-card img {
+    height: auto;
+    max-height: 320px;
+  }
+}
+
 .wrap {
   max-width: 1120px;
   margin: auto;
@@ -1138,6 +1202,44 @@ strong { color: var(--deep); }
     <span class="material">Sticky notes</span>
     <span class="material">Sharpies</span></p>
   </div>
+  
+<h3 class="evidence-label">Participants collaborating and using the Thinking Box</h3>
+
+<div class="evidence-grid">
+  <figure class="evidence-card">
+    <img src="PARTICIPANT_PHOTO_1.png" alt="Participants working together during the workshop">
+    <figcaption>Participants working together during the workshop.</figcaption>
+  </figure>
+
+  <figure class="evidence-card">
+    <img src="PARTICIPANT_PHOTO_2.png" alt="Participants interacting with the Thinking Box">
+    <figcaption>Participants interacting with the Thinking Box and perspective coins.</figcaption>
+  </figure>
+
+  <figure class="evidence-card">
+    <img src="PARTICIPANT_PHOTO_3.png" alt="Participants discussing their ideas">
+    <figcaption>Participants discussing their ideas and different perspectives.</figcaption>
+  </figure>
+</div>
+
+<h3 class="evidence-label">Workshop outputs</h3>
+
+<div class="evidence-grid">
+  <figure class="evidence-card">
+    <img src="WORKSHOP_OUTPUT_1.png" alt="Rose Bud Thorn activity results">
+    <figcaption>Rose, Bud, Thorn activity and initial thoughts about AI.</figcaption>
+  </figure>
+
+  <figure class="evidence-card">
+    <img src="WORKSHOP_OUTPUT_2.png" alt="Thinking Box feedback matrix">
+    <figcaption>Feedback matrix showing how participants responded to the coins.</figcaption>
+  </figure>
+
+  <figure class="evidence-card">
+    <img src="WORKSHOP_OUTPUT_3.png" alt="Participant sketches from the workshop">
+    <figcaption>Participant sketches and ideas developed during the activity.</figcaption>
+  </figure>
+</div>
 </section>
 
 <section class="section" id="iteration">
@@ -1218,6 +1320,57 @@ strong { color: var(--deep); }
     prompts and develop their own ideas.
   </p>
 </div>
+    
+<div class="iteration-grid">
+  <div class="iteration-card">
+    <h3>BEFORE</h3>
+    <p>The original Thinking Box and perspective coins.</p>
+    <div class="photo">
+      <img src="ORIGINAL_BOX.png" alt="Original Thinking Box design">
+    </div>
+  </div>
+
+  <div class="iteration-card">
+    <h3>AFTER / IN PROGRESS</h3>
+    <p>My individual iteration of the Thinking Box.</p>
+    <div class="photo">
+      <img src="UPDATED_BOX.png" alt="Updated Thinking Box design">
+    </div>
+  </div>
+</div>
+
+<div class="idea">
+  <h3>01. Revising the prompts</h3>
+  <p>
+    Replace the no or limited screens coin with:
+    "How might students' brainstorming change if they had full access
+    to AI?" This better reflects the future scenario we asked
+    participants to imagine.
+  </p>
+  <p><strong>Proposed prompt iteration:</strong></p>
+  <div class="photo">
+    <img src="UPDATED_AI_COIN.png" alt="Revised perspective coin prompt">
+  </div>
+</div>
+
+<div class="idea">
+  <h3>02. Expanding the use</h3>
+  <p>
+    Explore how the Thinking Box could be used in classrooms,
+    workshops, and workplace settings to encourage brainstorming,
+    perspective-taking, and collaboration.
+  </p>
+</div>
+
+<div class="idea">
+  <h3>03. Making the experience clearer</h3>
+  <p>
+    Make the purpose of each coin and the instructions for using the
+    box clearer, while still allowing participants to interpret
+    prompts and develop their own ideas.
+  </p>
+</div>
+
   </div>
 
   <div class="placeholder">
@@ -1230,6 +1383,85 @@ strong { color: var(--deep); }
     <div class="section-num">07</div>
     <div class="kicker">What comes next</div>
   </div>
+  
+<h3 class="evidence-label">Key findings from the workshops</h3>
+
+<div class="finding-grid">
+  <div class="finding-card">
+    <h3>01. Physical interaction</h3>
+    <p>
+      Participants enjoyed having something physical to interact
+      with and take away. People from the first group also showed
+      their coins to the second group.
+    </p>
+  </div>
+
+  <div class="finding-card">
+    <h3>02. The future scenario matters</h3>
+    <p>
+      Some of the coins did not fit the future we asked participants
+      to imagine. The no or limited screens coin was a good example
+      because our scenario actually had full access to AI and technology.
+    </p>
+  </div>
+
+  <div class="finding-card">
+    <h3>03. Different ways of thinking</h3>
+    <p>
+      Participants approached the sketching activity differently.
+      Some drew pictures, others made diagrams, and some used words.
+    </p>
+  </div>
+
+  <div class="finding-card">
+    <h3>04. Beyond the classroom</h3>
+    <p>
+      Participants suggested that the Thinking Box could be useful
+      beyond education, including other workshops and workplace
+      settings.
+    </p>
+  </div>
+</div>
+
+<h3 class="evidence-label">What these findings mean for the intervention</h3>
+
+<div class="finding-grid">
+  <div class="finding-card">
+    <h3>Keep the physical experience</h3>
+    <p>
+      The physical box and coins were an important part of the
+      experience. Future iterations should keep the interaction
+      while improving how the box is used.
+    </p>
+  </div>
+
+  <div class="finding-card">
+    <h3>Align the prompts with the future</h3>
+    <p>
+      The prompts should reflect the assumptions of the future
+      scenario, including full access to AI, rather than asking
+      participants to imagine a different future.
+    </p>
+  </div>
+
+  <div class="finding-card">
+    <h3>Allow different interpretations</h3>
+    <p>
+      Instructions should explain what participants are being asked
+      to do while still allowing different ways to communicate ideas.
+    </p>
+  </div>
+
+  <div class="finding-card">
+    <h3>Explore other settings</h3>
+    <p>
+      The Thinking Box could be explored as a flexible facilitation
+      tool for different groups and activities, not only everyday
+      classroom use.
+    </p>
+  </div>
+</div>
+
   <h2>Learning from the workshop.</h2>
   <p>
   The two workshops helped us understand how participants responded
