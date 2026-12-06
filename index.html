@@ -166,6 +166,32 @@ strong{color:var(--deep)}
   background:var(--red);color:white;padding:6px 10px;font:9px 'DM Mono',monospace;
   transform:rotate(2deg)
 }
+.question-media-row {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.question-card {
+    flex: 1;
+}
+
+.media-frame {
+    flex: 1;
+}
+
+.media-frame img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: contain;
+}
+
+@media (max-width: 768px) {
+    .question-media-row {
+        flex-direction: column;
+    }
+}
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin-top:18px}
 .step{background:white;border:1px solid var(--line);border-radius:13px;padding:15px}
 .step b{display:block;font:11px 'DM Mono',monospace;color:var(--red);margin-bottom:8px}
@@ -307,10 +333,15 @@ strong{color:var(--deep)}
       <h2>Why did we think about this?</h2>
       <p>AI is becoming more common in education. It can support students and teachers, but relying on it too heavily may leave less room for students to develop their own ideas, problem-solving skills, and communication.</p>
       <p>Our project explores how AI can be part of education without losing the value of thinking independently, hearing different perspectives, and learning with other people as AI becomes a more integral part of society.</p>
-      <div class="question-card">How might we integrate AI into education while preserving students' cognitive development, social skills, and human connection?</div>
-           <div class="media-frame"><img src="Screenshot 2026-12-05 212558.png" alt="Future Scenario, Poster"></div>
-
+      <div class="question-media-row">
+    <div class="question-card">
+        How might we integrate AI into education while preserving students' cognitive development, social skills, and human connection?
     </div>
+
+    <div class="media-frame">
+        <img src="Screenshot 2026-12-05 212558.png" alt="Future Scenario, Poster">
+    </div>
+</div>
     <div>
   </div>
 </section>
